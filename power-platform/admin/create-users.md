@@ -7,7 +7,7 @@ ms.subservice: admin
 ms.author: paulliew
 ms.component: pa-admin
 ms.topic: how-to
-ms.date: 10/02/2026
+ms.date: 11/27/2026
 search.audienceType: 
   - admin
 contributors:
@@ -47,13 +47,9 @@ For step-by-step instructions for creating a [!INCLUDE[pn_MS_Online_Services](..
 
 These users are the regular synchronized users from Microsoft Entra ID.
 
-### Agent users (preview)
-
-[!INCLUDE [file-name](~/../shared-content/shared/preview-includes/preview-banner-section.md)]
+### Agent users 
 
 These users have [agent identities in Microsoft Entra Agent ID](/entra/agent-id/agent-identities) and are added into the Dataverse environment to get data access.
-
-[!INCLUDE [file-name](~/../shared-content/shared/preview-includes/preview-note-pp.md)]
 
 ### Application users
 
@@ -387,11 +383,7 @@ Next, remove the license from the account.
 
 Go back to the customer engagement app and confirm that the non-interactive user account **Access Mode** is still set to **Non-interactive**.  
 
-## Create an agent user (preview)
-
-[!INCLUDE [file-name](~/../shared-content/shared/preview-includes/preview-banner-section.md)]
-
-[!INCLUDE [file-name](~/../shared-content/shared/preview-includes/preview-note-pp.md)]
+## Create an agent user
 
 1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com/).
 1. In the navigation pane, select **Manage**.
