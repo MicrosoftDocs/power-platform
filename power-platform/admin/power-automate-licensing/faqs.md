@@ -11,7 +11,7 @@ contributors:
   - v-aangie
 ms.component: pa-admin
 ms.topic: faq
-ms.date: 11/10/2026
+ms.date: 11/30/2026
 ms.author: matow
 ms.reviewer: ellenwehrle
 search.audienceType: 
@@ -399,7 +399,7 @@ Use the fewest number of actions possible to achieve your automation.
 
 #### Best practices to scale your flow
 
-- If your flow runs thousands of actions daily, consider a Process license&mdash;the highest action entitlement available (250,000 actions per day, stackable). Contact your tenant administrator to purchase the license and assign it to the flow. After you purchase and assign the license, the author of the flow should save it again. Alternatively, cloud flows are updated in the background once per week to reflect current plans.
+- If your flow runs thousands of actions daily, consider a Process license&mdash;the highest action entitlement available (250,000 actions per day, stackable). Contact your tenant administrator to purchase the license or start an [admin-managed trial](deep-dive-on-specific-license.md#admin-managed-trial-licenses), then [allocate the Process capacity to the flow's environment](buy-licenses.md#assign-process-license). After the capacity is allocated to the environment, the flow owner needs to assign the Process license to the flow.
 
 - If a single flow exceeds 250,000 actions per day, [stack additional Process licenses](#can-i-assign-multiple-process-licenses-to-a-single-cloud-flow) rather than splitting the workload. For truly high-scale scenarios, consider splitting across multiple flows.
 
