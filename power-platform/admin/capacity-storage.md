@@ -1,7 +1,7 @@
 ---
 title: Dataverse capacity-based storage details  
 description: Learn about the Microsoft Dataverse capacity-based storage model.
-ms.date: 11/19/2026
+ms.date: 11/30/2026
 ms.topic: concept-article
 author: amiyapatr 
 ms.subservice: admin
@@ -199,6 +199,8 @@ On the Capacity page, select **Trial**. This tab shows the capacity storage used
 
 ## Dataverse page in Licenses
 
+Use the Dataverse page in the Power Platform admin center to monitor storage capacity and usage across your tenant and individual environments. Review database, file, and log consumption, compare usage with available capacity, and identify environments that use the most storage.
+
 ### Track tenant usage
 
 You can track and manage Dataverse capacity in the **Licenses** section of the Power Platform admin center.
@@ -235,11 +237,11 @@ Select any of the following categories to view a day-by-day usage trend for that
 - Operations – File
 - Dataverse – Log
 
-Select the **See Dataverse capacity per license** button in the **Summary (Dataverse & Operations) Database usage** tab to see a detailed breakdown of how your entitlement was calculated, including base capacity and per-user license accruals.
+Select **See Dataverse capacity per license** in the **Summary (Dataverse & Operations) Database usage** tab to see a detailed breakdown of how your entitlement is calculated, including base capacity and per-user license accruals.
 
 #### Top environment consuming storage
 
-The **Top environment consuming storage** tile displays the environments using the most capacity. It also indicates whether any of these top-consuming environments are in overage and provides a breakdown of prepaid versus pay-as-you-go usage. You can select **Database**, **File**, or **Log** to view the corresponding consumption details.
+**Top environment consuming storage** displays the environments using the most capacity. It also indicates whether any of these top-consuming environments are in overage and provides a breakdown of prepaid versus pay-as-you-go usage. You can select **Database**, **File**, or **Log** to view the corresponding consumption details.
 
 #### Dataverse environment usage  
 
@@ -266,33 +268,6 @@ In the **Usage per storage type** tile, you can view the consumption of your dat
 #### Consumption per table
 
 In the **Consumption per table** section, you can view the amount of storage consumed by each Dataverse table. To see table consumption for a specific storage type, select **Database**, **File**, or **Log** in the **Usage per storage type** tile. Select the table name for the consumption trend, with the option to track daily usage trends, for up to the past three months.
-
-### Dataverse storage advisor (preview)
-
-[!INCLUDE [cc-preview-features-definition](../includes/cc-preview-features-definition.md)]
-
-Dataverse storage advisor analyzes table-level storage consumption and recommends data you can clean up to reduce storage usage. The advisor surfaces these recommendations directly in the **Licensing** > **Dataverse** capacity view, so you can act on them without leaving the Power Platform admin center.
-
-> [!NOTE]
-> Dataverse storage advisor is rolling out gradually and might not be available in your environment yet. When it's available, recommendations appear only for environments that have storage you can clean up.
-
-When recommendations are available, the advisor adds the following experiences:
-
-- **Storage recommendation banner**: A banner appears above the capacity details that estimates how much space the advisor can help you reclaim&mdash;for example, *Storage advisor has action plans to clean up space and manage the environment*. Select the banner to open the **Dataverse storage advisor** pane.
-
-- **Clean up column**: The **Consumption per table** grid includes a **Clean up** column that shows the estimated space the advisor recommends cleaning up for each table. The environment list in the **Manage capacity** experience shows a similar **Cleanup** value so you can compare opportunities across environments.
-
-- **Free up storage space**: The **Dataverse storage advisor** pane includes a **Free up storage space** section that lists per-table cleanup recommendations. For each recommended table, you can review the **Cleanable data** and preview the records that match the cleanup criteria. These records are moved to long-term retention when you act on the recommendation, which keeps them available for audit or compliance needs while freeing up active Dataverse storage and improving performance.
-
-#### Act on a storage recommendation
-
-From a storage recommendation, you can choose how to reclaim space:
-
-- **Create an archival policy**: Turn a recommendation into a long-term retention archival policy that moves inactive data out of active storage. For more information, see [Long term retention policies](/power-apps/maker/data-platform/data-retention-overview).
-- **Bulk delete data**: Remove obsolete or unnecessary data through a bulk delete operation to free up storage capacity, see [Bulk deletion](delete-bulk-records.md).
-- **Manage capacity**: Adjust capacity allocation for the environment from the same view.
-
-The table trends pane also shows **Cleanup recommendations** with curated Microsoft Learn articles to help you manage a table's growth. For more ways to reduce storage, see [Free up storage space](free-storage-space.md).
 
 ### Dataverse search consumption and reporting
 
@@ -322,6 +297,93 @@ When you select the **Dataverse** tab, you can allocate capacity to a specific e
 1. Opt in to receive daily email alerts sent to tenant and environment admins when the consumed capacity (database, log, or file) reaches a set percentage of the allocated capacity.
 1. Select **Save** to apply the changes.
 To manage environment-level storage overages, see [Manage an environment-level capacity overage](#manage-an-environment-level-capacity-overage).
+
+## Dataverse storage policy recommendations (preview)
+
+[!INCLUDE [cc-preview-features-definition](../includes/cc-preview-features-definition.md)]
+
+Storage policy recommendations analyze table-level storage consumption and recommends records to review for cleanup. It estimates potential cleanup opportunities and surfaces them in the **Licensing** > **Dataverse** under Environment's view, so you can act on them without leaving the Power Platform admin center.
+
+> [!NOTE]
+> 
+> - Storage policy recommendations is currently being rolled out and will be soon available in all environments. When it's available, recommendations appear only for Dataverse environments that have storage policy recommendations based on the criteria mentioned in the following sections.
+> - Review suggestions thoroughly before taking a recommended action. Check the matching records, related child records, application dependencies, and your business, legal, and compliance requirements. An inactive or older record isn't necessarily safe to archive or delete.
+
+### How recommendations are identified
+
+Storage policy recommendations use predefined criteria to identify records for review. The following sections describe those criteria and how they apply to parent records.
+
+#### Built-in recommendation criteria
+
+The current preview uses two built-in criteria on Dataverse environment tables:
+
+| Criterion | Records identified |
+| --- | --- |
+| **Inactive records** | Records that match the built-in inactive-state condition: **State** = **Inactive** OR `statecode` has a value of `1`. |
+| **Records not modified for more than one year** | Records whose **Modified On** value in the recommended table is more than one year old. This criterion identifies records based on their last modification, not whether they're still needed. |
+
+Recommendations are evaluated separately for each criterion. A record can match either or both criteria; it doesn't have to meet both. Review overlapping records before combining estimates or creating multiple cleanup jobs. The current preview uses predefined criteria. It doesn't support creating your own storage policy recommendation criteria.
+
+#### How criteria apply to parent records
+
+Storage policy recommendations evaluate the following criteria on records in the recommended (parent) table:
+
+- **Last modified date**: The age-based criterion uses the parent record's **Modified On** value. It doesn't independently evaluate related child records. A parent record may qualify even if its child records were recently updated, provided the parent's **Modified On** value remains unchanged.
+- **Inactive state**: The state-based criterion evaluates only whether the parent record is **Inactive**. It doesn't check the state of related child records.
+- **Last accessed**: Recommendations don't consider when a record was last viewed or read.
+
+Before creating a retention or deletion policy, review the parent and related records to confirm they aren't required for ongoing business processes.
+
+### View storage policy recommendations
+
+- Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com/).
+- Select **Licensing** > **Dataverse** > **Environments**. Select an environment.
+- Under environment's view, when available, select the storage recommendation banner to open the **Dataverse storage policy recommendation** pane.
+- Review the recommendation for each table and view the records. Based on your business requirements, create a long-term retention policy, a bulk deletion policy, or both. Dismiss either or both recommendations if you don't plan to act on them.
+
+Recommendations also appear under **Manage > Dataverse > Governance**. In the **Potential savings** column, select the estimated cleanup savings for the environment you want to review.
+
+Viewing a recommendation doesn't move records to long-term retention or delete them.
+
+## Understand the estimates and limitations
+
+Treat cleanup values as estimates, not guaranteed storage savings.
+
+- **Estimates use sampling.** The storage policy recommendations estimates the storage associated with matching records and related records affected by cascading actions. Actual results depend on your data, relationships, and the action you choose. Complex relationships can make estimates less accurate or incomplete.
+- **Recommendations aren't real-time.** Data can change between profiling runs. Recheck the records and action criteria before running a policy.
+- **Related records matter.** Archival and deletion can affect child records through configured cascade relationships and application behavior. The parent-only modified-date and state check doesn't establish that related data has the same modified date or state.
+- **Archival savings differ from cleanup estimates.** Long-term retention keeps data in Dataverse in a read-only state. Retained data still consumes capacity, and database savings depend on compression. Archiving file and image attachments generally doesn't reduce file capacity.
+- **Reported savings aren't immediate.** Review the action's completion status and allow capacity reports to refresh before assessing the storage reduction.
+
+## Act on a storage policy recommendation
+
+After reviewing the recommendation, choose the action that meets your data-management requirements. Use an account with the permissions required for that action.
+
+### Create a long-term retention policy
+
+Use a long-term retention policy for eligible data that must be kept for audit, legal, or compliance purposes but is no longer needed in active applications.
+
+The environment must be a managed environment for retention policies to run, and the relevant tables must be enabled for long-term retention.
+
+> [!NOTE]
+> Retained data is read-only and can't be moved back to the live, active application state. Review the policy's criteria and its effect on related records before running it.
+
+For prerequisites, supported tables, and storage behavior, see [Dataverse long-term data retention](/power-apps/maker/data-platform/data-retention-overview).
+
+### Create a bulk delete policy
+
+Use bulk deletion for data you no longer need to keep. Review the job's selection criteria, related-record behavior, and your environment's [deleted-record keeping settings](restore-deleted-table-records.md).
+
+> [!Note]
+> If you select **Permanent deletion**, the deleted records can't be recovered. Confirm that neither the records nor their related data are required before proceeding.
+
+For details, see [Bulk deletion](delete-bulk-records.md).
+
+### Manage capacity
+
+Use **Manage capacity** to adjust the environment's capacity allocation. Changing an allocation doesn't archive or delete data, or reduce the environment's actual storage consumption.
+
+For more ways to reduce storage, see [Free up storage space](free-storage-space.md).
 
 ## Changes for exceeding storage capacity entitlements
 
@@ -363,7 +425,7 @@ These banner notifications are visible to [tenant admins](#for-tenant-admins) an
 
 #### For tenant admins
 
-The banner displays two call-to-action buttons:
+The banner displays two calls to action:
 
 - **Buy more capacity**: Takes you directly to the [Microsoft 365 admin center](https://go.microsoft.com/fwlink/?LinkId=2364302) where you can purchase more storage capacity. [Learn how to add more Dataverse capacity to your tenant](add-storage.md). 
 - **Manage capacity**: Takes you to the [Licensing page in the Power Platform admin center](https://go.microsoft.com/fwlink/?LinkId=2364104) where you can view capacity consumption by type (database, log, file) and by environment. From there, you can:
@@ -425,9 +487,10 @@ The date the tenant first exceeds 100% effective consumption is the start of the
 > [!NOTE]
 > This section provides guidance for the upcoming Dataverse Storage Validation experience and applies after the feature rollout. For rollout details, see the related Message center communication.
 
-### In scope for Dataverse storage validation
+### Dataverse storage validation scope
 
 Dataverse storage validation applies only to eligible tenants using **Microsoft Dataverse**, including those running Power Platform workloads backed by Dataverse or selected Dynamics 365 applications. The following products and workloads are in scope:
+
 - Microsoft Power Platform workloads backed by Dataverse
 - Microsoft Dynamics 365 Sales
 - Microsoft Dynamics 365 Customer Service
@@ -438,6 +501,7 @@ Dataverse storage validation applies only to eligible tenants using **Microsoft 
 - Microsoft Dynamics 365 Project Operations (Dataverse deployments)
 
 ### Exclusions
+
 - Production environments don't go through the administration mode and become disabled.
 - Sandbox environments with active pay-as-you-go billing don't go through the administration mode and become disabled.
 - Tenants with Dynamics 365 Finance and Operations applications, environments, or consumption (including those with pooled Dataverse and Finance and Operations capacity) are excluded from this rollout.
@@ -635,7 +699,7 @@ For details, see Set up a [pay-as-you-go](pay-as-you-go-meters.md#dataverse-capa
 
 1. Select **Confirm**.
 
-#### About extensions
+The following conditions and limits apply to capacity extensions:
 
 - An extension is at the tenant level.
 - An extension applies to both the legacy and new storage capacity models.
@@ -690,6 +754,8 @@ Before re-enabling a disabled sandbox, bring the tenant back within its effectiv
 After capacity validation confirms that the tenant is within entitlement, an administrator can re-enable each affected environment in the Power Platform admin center. If the customer remains in an overage state, they can contact Microsoft Support for the sole purpose of directing data export options, if needed.
 
 ## Frequently asked questions about storage (FAQ)
+
+Find answers to common questions about Dataverse storage usage, capacity, and licensing.
 
 ### Why does my storage consumption decrease in the database and grow in the file storage?
 
@@ -874,7 +940,7 @@ All experiences that use Dataverse search become limited. For more information, 
 > You can't turn Dataverse search **On** or **Off** for different applications in the same environment. The status of the setting applies to all applications in the environment that use Dataverse search.
 
 
-### Related information
+## Related information
 
 - [Add Microsoft Dataverse storage capacity](add-storage.md)
 - [Capacity add-ons](capacity-add-on.md)
