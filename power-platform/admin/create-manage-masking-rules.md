@@ -2,7 +2,7 @@
 title: Create and manage masking rules
 description: Learn how to create and manage masking rules in Microsoft Power Apps.
 ms.component: pa-admin
-ms.date: 10/13/2026
+ms.date: 11/30/2026
 ms.topic: overview
 ms.custom: "admin-security"
 author: paulliew
@@ -176,7 +176,10 @@ Grant access to users or Teams groups through column security:
   **Allowed**: Users are allowed to create records.
   
 > [!NOTE]
-> System and application users with **Read** and **Read unmasked** permissions get masked values by default. To read unmasked values, go to [options for viewing masked columns](#options-for-viewing-masked-columns).
+> Regular and application users with **Read** and **Read unmasked** permissions get masked values by default. To read unmasked values, go to [options for viewing masked columns](#options-for-viewing-masked-columns).
+
+> [!Important]
+> System administrators are authorized to read unmasked values through the system-managed **System Administrator** column security profile, which has **Read unmasked** set to **All records**. This permission doesn't cause unmasked values to be returned automatically. Normal reads continue to return the masked value; retrieving the original value requires an explicit unmask request [options for viewing masked columns](#options-for-viewing-masked-columns).
 
 ### View all columns that have a masking rule
 
