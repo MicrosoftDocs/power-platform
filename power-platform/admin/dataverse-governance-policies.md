@@ -38,7 +38,7 @@ You also need:
 1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com/).
 2. Select **Manage** > **Dataverse**, or open the [Dataverse management page](https://admin.powerplatform.microsoft.com/manage/dataverse).
 3. Review database, file, and log consumption. Identify the environments and tables that consume the most storage.
-4. If a cleanup recommendation is available, review the **Cleanable data** and preview the records that match the recommendation. For more information, see [Dataverse storage advisor](capacity-storage.md#dataverse-storage-advisor-preview).
+4. If a cleanup recommendation is available, review the **Cleanable data** and preview the records that match the recommendation. For more information, see [Dataverse storage advisor](capacity-storage.md#dataverse-storage-policy-recommendations-preview).
 5. Choose the action that matches your data requirements:
    - Create a bulk deletion job for stale, duplicate, test, or other data that your organization no longer needs.
    - Create a long-term retention policy for inactive data that you must keep for business, legal, audit, or regulatory reasons.
