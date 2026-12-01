@@ -162,9 +162,9 @@ Learn more in [Power Apps canvas components](/power-apps/maker/canvas-apps/creat
 
 **Principal authors:**
 
-- **Gaelle Abou Khalil**, Technical and Functional Consultant
-- **Najib Mrad**, Technical and Functional Consultant
-- **Antoine Antoun**, Technical and Functional Consultant
+- **[Gaelle Abou Khalil](https://www.linkedin.com/in/gaelle-abou-khalil)**, Technical and Functional Consultant
+- **[Najib Mrad](https://www.linkedin.com/in/najibmrad)**, Technical and Functional Consultant
+- **[Antoine Antoun](https://www.linkedin.com/in/antoine-antoun-201916202)**, Technical and Functional Consultant
 
 ## Related resources
 
