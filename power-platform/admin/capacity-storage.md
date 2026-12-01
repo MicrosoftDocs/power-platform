@@ -1,7 +1,7 @@
 ---
 title: Dataverse capacity-based storage details  
 description: Learn about the Microsoft Dataverse capacity-based storage model.
-ms.date: 11/30/2026
+ms.date: 12/01/2026
 ms.topic: concept-article
 author: amiyapatr 
 ms.subservice: admin
@@ -302,7 +302,7 @@ To manage environment-level storage overages, see [Manage an environment-level c
 
 [!INCLUDE [cc-preview-features-definition](../includes/cc-preview-features-definition.md)]
 
-Storage policy recommendations analyze table-level storage consumption and recommends records to review for cleanup. It estimates potential cleanup opportunities and surfaces them in the **Licensing** > **Dataverse** under Environment's view, so you can act on them without leaving the Power Platform admin center.
+Storage policy recommendations analyze table-level storage consumption and recommend records to review for cleanup. It estimates potential cleanup opportunities and surfaces them in **Licensing** > **Dataverse** under the **Environments** view, so you can act on them without leaving the Power Platform admin center. Storage policy recommendations are only available for database capacity type.
 
 > [!NOTE]
 > 
@@ -345,7 +345,7 @@ Recommendations also appear under **Manage > Dataverse > Governance**. In the **
 
 Viewing a recommendation doesn't move records to long-term retention or delete them.
 
-## Understand the estimates and limitations
+### Understand the estimates and limitations
 
 Treat cleanup values as estimates, not guaranteed storage savings.
 
@@ -355,11 +355,11 @@ Treat cleanup values as estimates, not guaranteed storage savings.
 - **Archival savings differ from cleanup estimates.** Long-term retention keeps data in Dataverse in a read-only state. Retained data still consumes capacity, and database savings depend on compression. Archiving file and image attachments generally doesn't reduce file capacity.
 - **Reported savings aren't immediate.** Review the action's completion status and allow capacity reports to refresh before assessing the storage reduction.
 
-## Act on a storage policy recommendation
+### Act on a storage policy recommendation
 
 After reviewing the recommendation, choose the action that meets your data-management requirements. Use an account with the permissions required for that action.
 
-### Create a long-term retention policy
+#### Create a long-term retention policy
 
 Use a long-term retention policy for eligible data that must be kept for audit, legal, or compliance purposes but is no longer needed in active applications.
 
@@ -370,7 +370,7 @@ The environment must be a managed environment for retention policies to run, and
 
 For prerequisites, supported tables, and storage behavior, see [Dataverse long-term data retention](/power-apps/maker/data-platform/data-retention-overview).
 
-### Create a bulk delete policy
+#### Create a bulk delete policy
 
 Use bulk deletion for data you no longer need to keep. Review the job's selection criteria, related-record behavior, and your environment's [deleted-record keeping settings](restore-deleted-table-records.md).
 
@@ -379,7 +379,7 @@ Use bulk deletion for data you no longer need to keep. Review the job's selectio
 
 For details, see [Bulk deletion](delete-bulk-records.md).
 
-### Manage capacity
+#### Manage capacity
 
 Use **Manage capacity** to adjust the environment's capacity allocation. Changing an allocation doesn't archive or delete data, or reduce the environment's actual storage consumption.
 
