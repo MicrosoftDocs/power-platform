@@ -4,7 +4,7 @@ description: Overview of Microsoft Entra setup for calling Power Platform API an
 author: laneswenka
 ms.reviewer: ellenwehrle
 ms.topic: reference
-ms.date: 03/09/2026
+ms.date: 11/30/2026
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType:
@@ -45,6 +45,11 @@ The command returns a JSON object. Note the `appId` value — this value is your
 
 ## Step 2. Configure API permissions
 In your new app registration, go to the **Manage - API Permissions** tab. Under the **Configure permissions** section, select **Add a Permission**. In the dialog box, select the **APIs my organization uses** tab, and then search for **Power Platform API**. You might see several entries with a name similar to this one, so make sure you use the one with the GUID **8578e004-a5c6-46e7-913e-12f58912df43**.
+
+> [!NOTE]
+> Power Platform API uses the same app ID in every cloud, so identify the entry by its app ID, not by the URL that's shown under its name. That URL might be the Power Platform API endpoint for a different cloud, such as a US government cloud, and might not match the cloud your tenant uses. This behavior is expected. Select the entry with the app ID listed earlier in this step, and then add the delegated permissions you need.
+>
+> Don't create an app registration for Power Platform API or for `api.powerplatform.com`. Microsoft owns and manages the Power Platform API app. You register only your own client app, as described in [Step 1](#step-1-create-an-application-registration-in-your-microsoft-entra-tenant), and then add Power Platform API permissions to it.
 
 If you don't see Power Platform API displayed in the list when searching by GUID, you might still have access to it but the visibility isn't refreshed. To force a refresh, run the following script:
 

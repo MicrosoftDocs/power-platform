@@ -466,6 +466,8 @@
                       href: on-off-switch-for-learning-path-guided-help.md
             - name: Advanced environment operations
               items:
+                - name: Configure Power Platform environment retention policies
+                  href: manage-environment-retention-policies.md
                 - name: Automatic deletion of Power Platform environments
                   href: automatic-environment-cleanup.md
                 - name: Tenant-to-tenant migrations
