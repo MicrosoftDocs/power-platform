@@ -7,7 +7,7 @@ ms.author: mapichle
 ms.reviewer: jhaskett-msft
 ms.subservice: architecture-center
 ms.topic: concept-article
-ms.date: 11/26/2026
+ms.date: 11/30/2026
 ms.custom:
   - ai-gen-docs-bap
   - ai-gen-description
@@ -47,6 +47,7 @@ Understanding Power Apps reference architectures and exploring solution ideas ca
 
 | Title | Description |
 | --- | --- |
+| [**Build a domain-specific language (DSL) rule engine with Copilot Studio and Power Platform**](../reference-architectures/domain-specific-language-rule-engine.md) | Provide rule-authoring and review interfaces in canvas apps, with advisory feedback before submission and server-side enforcement of covered Dataverse writes. |
 | [**Design scalable canvas apps with named formulas and reusable components**](../reference-architectures/design-scalable-canvas-apps.md) | Centralize canvas app validation and business logic with named formulas, and standardize the user interface with reusable components to reduce duplication and simplify maintenance. |
 | [**Streamline supplier onboarding with Power Platform**](../reference-architectures/supplier-onboarding-architecture.md) | Manage supplier onboarding, risk and privacy assessments, evidence collection, approvals, and reassessments through a secure, auditable lifecycle with internal and supplier collaboration. |
 | [**Enable secure multi-account access in Power Pages**](../reference-architectures/power-pages-multi-account-access.md) | Let external users switch between authorized accounts in Power Pages while maintaining account isolation and role-based access control. |

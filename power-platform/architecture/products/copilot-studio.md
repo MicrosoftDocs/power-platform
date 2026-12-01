@@ -7,7 +7,7 @@ ms.author: mapichle
 ms.reviewer: jhaskett-msft
 ms.subservice: architecture-center
 ms.topic: concept-article
-ms.date: 11/26/2026
+ms.date: 11/30/2026
 ---
 
 # Copilot Studio reference architectures and solution ideas
@@ -46,6 +46,7 @@ Understanding Copilot Studio design and implementation concepts and exploring re
 
 | Title | Description |
 | --- | --- |
+| [**Build a domain-specific language (DSL) rule engine with Copilot Studio and Power Platform**](../reference-architectures/domain-specific-language-rule-engine.md) | Draft business rules with Copilot Studio, test them against independently approved expectations, and require human approval before deterministic runtime evaluation. |
 | [**Copilot Studio analytics agent over a Microsoft Fabric semantic model**](../key-concepts/copilot-studio-fabric/copilot-studio-fabric-analytics-agent.md) | Answer business questions with live, read-only DAX queries over a governed Fabric semantic model, with formatted results and narrative commentary for users to review in Microsoft Copilot or Teams. |
 | [**Build a multilingual IT self-service agent with Copilot Studio**](../reference-architectures/multilingual-it-self-service-agent.md) | Help employees get IT answers, find service catalog items, and manage support tickets in Microsoft Teams with a multilingual agent that preserves employee identity across ITSM integrations and supports hand-off to a service desk analyst. |
 | [**Build a regulatory application management solution**](../reference-architectures/regulatory-application-management.md) | Streamline regulatory application submissions, assessments, approvals, and licensing across business areas with a single solution that combines applicant self-service, AI-assisted guidance, internal application management, document handling, and reporting. |

@@ -7,7 +7,7 @@ ms.author: mapichle
 ms.reviewer: jhaskett-msft
 ms.subservice: architecture-center
 ms.topic: whats-new
-ms.date: 11/26/2026
+ms.date: 11/30/2026
 ms.custom:
   - ai-gen-docs-bap
   - ai-gen-description
@@ -26,6 +26,7 @@ New in [Architecture key concepts](key-concepts/index.md):
 
 New in [Reference architectures](reference-architectures/index.md):
 
+- [Build a domain-specific language (DSL) rule engine with Copilot Studio and Power Platform](reference-architectures/domain-specific-language-rule-engine.md)
 - [Secure Power Pages file uploads with Microsoft Defender for Storage](reference-architectures/secure-power-pages-file-uploads.md)
 - [Design scalable canvas apps with named formulas and reusable components](reference-architectures/design-scalable-canvas-apps.md)
 - [Streamline supplier onboarding with Power Platform](reference-architectures/supplier-onboarding-architecture.md)
