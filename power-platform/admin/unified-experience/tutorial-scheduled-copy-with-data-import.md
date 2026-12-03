@@ -5,7 +5,7 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 04/06/2026
+ms.date: 12/02/2026
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType:
@@ -34,6 +34,9 @@ As an example of this scenario, a customer wants to refresh their sandbox enviro
 - You need an [Azure DevOps](https://dev.azure.com) organization and project with permissions to create pipelines and service connections.
 - Install the **Power Platform Build Tools** extension from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=microsoft-IsvExpTools.PowerPlatform-BuildTools) in your Azure DevOps organization. Ensure you have version 2.0.69 or later, which supports workload identity federation.
 - Prepare a data package (.zip) in the data management workspace of your finance and operations apps. This package contains the data entities and configurations you want to import into the sandbox after each copy.
+
+> [!IMPORTANT]
+> Each copy overwrites the operation history in the target sandbox environment. Before the pipeline runs, download any operation logs from the target environment that you want to keep. After each copy completes, the copy operation logs are available in the **Operation History** of the source environment, not the target. Learn more in [Download the copy operation logs](./tutorial-copy-lifecycle-services-environment-unified-environment.md#download-the-copy-operation-logs).
 
 ### About the DBMovementAPI user
 
