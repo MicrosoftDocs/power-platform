@@ -4,7 +4,7 @@ description: Overview of Microsoft Entra setup for calling Power Platform API an
 author: laneswenka
 ms.reviewer: ellenwehrle
 ms.topic: reference
-ms.date: 11/30/2026
+ms.date: 12/03/2026
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType:
@@ -146,6 +146,7 @@ The preceding example contains placeholders that you can retrieve from your clie
 Use the **access_token** value in subsequent calls to the Power Platform API with the **Authorization** HTTP header.
 
 #### Service principal flow
+
 Be sure to read the [Configure certificates and secrets](#step-4-optional-configure-certificates-and-secrets) section. Then, send a POST request via HTTP to Microsoft Entra ID with a client secret payload. This authentication method is often referred to as service principal authentication.
 
 > [!IMPORTANT]
@@ -207,6 +208,7 @@ After running these commands, you can use your app registration with the SDKs, P
 ## Troubleshooting common issues
 
 ### "Consent required" or "needs admin approval" errors
+
 This error occurs when the admin hasn't consented to the API permissions on your app registration. Go to **App registrations** > your app > **API permissions** and select **Grant admin consent**. 
 
 Alternatively, run:
@@ -216,15 +218,18 @@ az ad app permission admin-consent --id <app-id>
 ```
 
 ### "User is not assigned to a role for the application" errors
+
 This error means the enterprise application associated with your app registration has **User assignment required** set to **Yes**. When this setting is enabled, only users or groups explicitly assigned to the application can sign in. To fix this error, take one of the following actions:
 
 - Go to **Microsoft Entra ID** > **Enterprise applications** > your app > **Properties** and set **Assignment required** to **No**.
 - Add the relevant users or security groups under **Users and groups**.
 
 ### Conditional access policies blocking access
+
 If your organization applies conditional access policies, they might block token acquisition for your app registration. Common causes include device compliance requirements, location restrictions, or risk-based policies. Work with your Microsoft Entra administrator to either exclude your app registration from the policy or ensure clients meet the policy requirements.
 
 ### "Power Platform API" not found in the API picker
+
 If searching for **Power Platform API** by name or GUID in the API permissions dialog returns no results, the service principal isn't created in your tenant. Follow the force-refresh steps in [Step 2](#step-2-configure-api-permissions) to create it.
 
 ## Authenticate with Power Platform SDKs and PowerShell
@@ -305,7 +310,7 @@ asyncio.run(main())
 Confidential client authentication uses a client secret or certificate and doesn't require user interaction. This authentication flow is best for background services, pipelines, and automation.
 
 > [!IMPORTANT]
-> Before using service principal authentication, complete Steps 1-4 above to create and configure your app registration with a certificate or client secret. Then assign the service principal an RBAC role to control its level of access. For more informaiton, see [Tutorial: Assign RBAC roles to service principals](programmability-tutorial-rbac-role-assignment.md).
+> Before using service principal authentication, complete Steps 1-4 in the authentication section to create and configure your app registration with a certificate or client secret. Then assign the service principal an RBAC role to control its level of access. For more information, see [Tutorial: Assign RBAC roles to service principals](programmability-tutorial-rbac-role-assignment.md).
 
 #### [PowerShell](#tab/powershell-confidential)
 

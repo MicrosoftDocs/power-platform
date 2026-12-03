@@ -5,7 +5,8 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 03/03/2025
+ms.date: 12/01/2026
+ai-usage: ai-generated
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType: 
@@ -25,6 +26,7 @@ In this tutorial, you learn how to:
 - Call the List Environments endpoint to retrieve your Microsoft Power Platform environment details.
 - Iterate through the capacity object to retrieve the actual consumption.
 - Save the consumption data into a table for display.
+- Compare the consumption with your tenant's total capacity.
 
 As an example of this scenario, a customer is looking to get a handle on their capacity consumption so that they can better understand the allocation of their total tenant capacity by department. This helps the customer to perform some internal cost accounting functions and charge backs based on how much each department is consuming of the total available capacity. This customer is using the environment Description to call out the department that owns each environment.  
 
@@ -54,14 +56,21 @@ Next, we need to initialize five variables:
 - **DBCapacity** – This is a Float variable for the consumed database capacity in megabytes.
 - **FileCapacity** – This is a Float variable for the consumed file capacity in megabytes.
 - **LogCapacity** – This is a Float variable for the consumed log capacity in megabytes.
-- **SimplifiedEnvironmentArray-Init** – This is an array variable that we populate with a few environment properties. This drastically simplifies the final HTML table report output.
+- **SimplifiedEnvironmentArray** – This is an array variable that we populate with a few environment properties. This drastically simplifies the final HTML table report output. In the following screenshot, the action that initializes this variable is named **SimplifiedEnvironmentArray-Init**.
 
 > [!div class="mx-imgBorder"] 
 > ![Create five variables.](media/capacity3.png "Create five variables")
 
 Next, we authenticate with Microsoft Entra and retrieve a token for calling the Power Platform API. If you haven’t completed your Microsoft Entra setup, see [Authentication - legacy](programmability-authentication.md).
 
-In this tutorial, we're using a key vault to store our service principal secret value. In this way, an IT administrator can make this value securely available for your workflow. This is then populated in the POST call to Microsoft Entra to retrieve the token.
+In this tutorial, we're using a key vault to store our service principal secret value. In this way, an IT administrator can make this value securely available for your workflow. This is then populated in the POST call to Microsoft Entra to retrieve the token. Use an HTTP action to send the following request, where `<client-id>` is the value of the **SPN-Id** variable and `<client-secret>` is the secret from your key vault:
+
+```HTTP
+POST https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=<client-id>&scope=https://service.powerapps.com//.default&client_secret=<client-secret>&grant_type=client_credentials
+```
 
 We then parse the Microsoft Entra token response into a typed object using this JSON schema in the 'Parse JSON' action:
 
@@ -116,7 +125,12 @@ In this section, we fetch the environment list that you administer. This can be 
 
 ### Call the List Environments endpoint
 
-Now is the time to call the Power Platform API. Use the List Environments endpoint to retrieve all of our environments and their metadata, specifically with the $expand parameter for capacity. This also uses the Authorization header with the Bearer Token we received in the previous section from Microsoft Entra ID. If you used username/password context, you can also enter that Bearer Token at this step as well.
+Now is the time to call the Power Platform API. Use the List Environments endpoint to retrieve all of our environments and their metadata, specifically with the $expand parameter for capacity. This also uses the Authorization header with the Bearer Token we received in the previous section from Microsoft Entra ID. If you used username/password context, you can also enter that Bearer Token at this step as well. For more information about this endpoint, see [List environments](list-environments.md).
+
+```HTTP
+GET https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments?api-version=2020-10-01&$expand=properties.capacity,properties.addons
+Authorization: Bearer <access-token>
+```
 
 > [!div class="mx-imgBorder"] 
 > ![Use the List Environments endpoint to retrieve all environments and their metadata.](media/capacity6.png "Use the List Environments endpoint to retrieve all environments and their metadata")
@@ -385,7 +399,9 @@ We then parse the Power Platform API response into a typed object using this JSO
 # [PowerShell](#tab/PowerShell)
 
 ### Pass capacity flag
-Use the following script to pull a list of all environments you're the administrator over. Using the new "-Capacity" flag you can add capacity consumption information for each environment retrieved.
+Use the following script to pull a list of all environments you're the administrator over. Use the `-Capacity` switch to add capacity consumption information to each environment that's returned. The cmdlet returns capacity information only when you list environments. It doesn't return capacity information when you get a single environment by using `-EnvironmentName`.
+
+If PowerShell reports that it can't find a parameter that matches `Capacity`, update to the latest version of the module by running `Update-Module -Name Microsoft.PowerApps.Administration.PowerShell`. For more information, see [Get-AdminPowerAppEnvironment](/powershell/module/microsoft.powerapps.administration.powershell/get-adminpowerappenvironment).
 
 ```powershell
 #fetch environment list with capacity populated. This is only possible when calling full environment list
@@ -642,17 +658,8 @@ Then we parse this single environment into a typed object using this JSON schema
     "type": "object"
 }
 ```
-Next, we use another For Each control using the ‘capacity’ of the Parse-CurrentItem output. Then we parse this into a typed object using this JSON schema:
+Next, we use another For Each control using the ‘capacity’ of the Parse-CurrentItem output. Then we add a Parse JSON action named Parse-Capacity that parses the current capacity item into a typed object using this JSON schema:
 
-> [!div class="mx-imgBorder"] 
-> ![For Each control using the capacity of the Parse-CurrentItem output.](media/capacity9.png "For Each control using the capacity of the Parse-CurrentItem output")
-
-Now we can use the Switch control on the CapacityType property from the Parse-Capacity output. This is either the value of ‘Database’, ‘File’, or ‘Log’. Under each switch case, capture the related ‘actualConsumption’ property into the related variable.  In the following case, you see we're capturing Database capacity:
-
-> [!div class="mx-imgBorder"] 
-> ![Use the Switch control on the CapacityType property from the Parse-Capacity output.](media/capacity10.png "Use the Switch control on the CapacityType property from the Parse-Capacity output")
-
-As the last step in the ‘For each environment’ loop, we now can capture the environment details for this row in the report. Using the Append to array variable control, use the following JSON schema:
 ```json
 {
     "properties": {
@@ -675,6 +682,25 @@ As the last step in the ‘For each environment’ loop, we now can capture the 
     "type": "object"
 }
 ```
+
+> [!div class="mx-imgBorder"] 
+> ![For Each control using the capacity of the Parse-CurrentItem output.](media/capacity9.png "For Each control using the capacity of the Parse-CurrentItem output")
+
+Now we can use the Switch control on the CapacityType property from the Parse-Capacity output. This is either the value of ‘Database’, ‘File’, or ‘Log’. Under each switch case, capture the related ‘actualConsumption’ property into the related variable.  In the following case, you see we're capturing Database capacity:
+
+> [!div class="mx-imgBorder"] 
+> ![Use the Switch control on the CapacityType property from the Parse-Capacity output.](media/capacity10.png "Use the Switch control on the CapacityType property from the Parse-Capacity output")
+
+As the last step in the ‘For each environment’ loop, we now can capture the environment details for this row in the report. Add an Append to array variable action that appends to the **SimplifiedEnvironmentArray** variable. For the value, enter a JSON object with the following properties, and select the matching variable or dynamic content for each one:
+
+| Property | Value |
+| --- | --- |
+| `DBCapacityConsumedMB` | The **DBCapacity** variable |
+| `DisplayName` | **displayName** from the Parse-CurrentItem output |
+| `EnvironmentId` | **name** from the Parse-CurrentItem output |
+| `EnvironmentType` | **environmentSku** from the Parse-CurrentItem output |
+| `FileCapacityConsumedMB` | The **FileCapacity** variable |
+| `LogCapacityConsumedMB` | The **LogCapacity** variable |
 
 > [!div class="mx-imgBorder"] 
 > ![Capture the environment details.](media/capacity11.png "Capture the environment details")
@@ -736,3 +762,23 @@ $capacityDetailsList | Format-Table -AutoSize
 ```
 
 ---
+
+## Compare consumption with total tenant capacity
+
+The List Environments response shows how much capacity each environment consumes, but it doesn't show your tenant's total capacity. To compare consumption with your tenant's total Database, File, and Log capacity, use the [Get Tenant Capacity Details](/rest/api/power-platform/licensing/tenant-capacity-details/get-tenant-capacity-details) operation of Power Platform API:
+
+```HTTP
+GET https://api.powerplatform.com/licensing/tenantCapacity?api-version=2024-10-01
+Authorization: Bearer <access-token>
+```
+
+This request uses a token for Power Platform API, with the scope `https://api.powerplatform.com/.default`, not the token that you got earlier in this tutorial. To set up authentication for Power Platform API, see [Authentication](programmability-authentication-v2.md).
+
+The response includes a `tenantCapacities` array with one entry for each capacity type. Each entry includes these properties:
+
+- `capacityType`: The type of capacity, such as `Database`, `File`, or `Log`.
+- `capacityUnits`: The unit of measure, such as `MB`.
+- `totalCapacity`: Your tenant's total capacity of this type.
+- `consumption`: Your tenant's consumption of this type. The `actual` property contains the actual consumption.
+
+You can also get these details by using the [pac licensing get-tenant-capacity-details](../developer/cli/reference/licensing.md#pac-licensing-get-tenant-capacity-details) command in the Power Platform CLI. This command is in preview.

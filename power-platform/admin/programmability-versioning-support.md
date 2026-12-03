@@ -5,7 +5,7 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 05/07/2026
+ms.date: 12/01/2026
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType: 
@@ -42,8 +42,8 @@ Here are examples of nonbreaking changes:
 
 ## Available versions
 
-| Version | Type | Reference | Deprecation date | Decommission date
-| --- | --- | --- | --- |
+| Version | Type | Reference | Deprecation date | Decommission date |
+| --- | --- | --- | --- | --- |
 | 2024-10-01 | Stable | [Reference](/rest/api/power-platform) | N/A | N/A |
 | 2020-10-01 | Generally available | [2020-10-01 Ref](list-environments.md) | N/A | N/A |
 
