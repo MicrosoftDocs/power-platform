@@ -43,6 +43,7 @@ Before you start, ensure you have the following:
 - A historical start date and end date within the last 30 days of the export date. Only daily aggregates that are at least one day old are eligible; current-day data isn't available.
 - An authenticated REST client and a bearer access token obtained through a supported authentication flow. The PowerShell example requires PowerShell 7.
 - A protected storage location and a plan for scheduling, retrying, ingesting, retaining, and controlling access to the exports.
+- The environment where you're exporting from needs to be a Managed Environment.
 
 This API is available through the Power Platform API. Before calling it, set up authentication as described in [Power Platform API authentication](../programmability-authentication-v2.md), and confirm the required permissions in the [Power Platform API permission reference](../programmability-permission-reference.md). 
 
