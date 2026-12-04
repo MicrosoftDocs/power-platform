@@ -1,9 +1,9 @@
 ---
-title: Use Git integration with Power Pages (preview)
+title: Use Git integration with Power Pages
 description: Learn how to connect Power Pages development environments to Git, commit and pull site changes, and use Git integration as part of Power Pages application lifecycle management.
 author: neerajnandwana-msft
 ms.topic: how-to
-ms.date: 11/13/2026
+ms.date: 12/04/2026
 ms.author: nenandw
 ms.reviewer: smurkute
 contributors:
@@ -12,13 +12,9 @@ contributors:
 ai-usage: ai-assisted
 ---
 
-# Use Git integration with Power Pages (preview)
-
-[!INCLUDE [cc-preview-features-top-note](../../includes/cc-preview-features-top-note.md)]
+# Use Git integration with Power Pages
 
 By using Git integration, your team can version a Power Pages site and its related solution components in Git. It's built on [Dataverse Git integration](/power-platform/alm/git-integration/overview): you connect a development environment to a Git repository, and then commit site changes to Git and pull changes made by other team members from the **Source control** page of a solution. Source control is the source of truth for development changes.
-
-[!INCLUDE [cc-preview-features-standard-important-note](../../includes/cc-preview-features-standard-important-note.md)]
 
 Use Git integration to:
 
