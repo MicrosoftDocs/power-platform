@@ -194,6 +194,12 @@ Before you begin, ensure you have:
 1. Select the **When an alert fires** trigger in the **Power Platform for Admins V2** connector.
 1. Create or select a connection authenticated with your tenant-admin account.
 
+#### Send a separate notification for each alert
+
+The trigger can return multiple alerts at once. To send a separate notification for each alert, select the **When an alert fires** trigger and open **Settings**. Under **General**, verify that **Split on** is set to **On** and **Array** is set to `@triggerBody()['value']`. Power Automate then starts a separate flow run for each alert.
+
+In your notification action, use the trigger’s dynamic content to build the message instead of inserting the entire trigger body. For example, in a Teams post, add a separate line for the severity, the metric, and the time the alert fired. Label each line and insert the corresponding field so recipients can quickly see what happened and when.
+
 > [!NOTE]
 > By default, the trigger listens to all custom alert rules within the connected account's scope that use **Connector** or **Email and connector** notifications. It isn't bound to the rule you just created. To act on only some of those alerts, add conditions after the trigger using information such as severity or alert rule ID.
 
