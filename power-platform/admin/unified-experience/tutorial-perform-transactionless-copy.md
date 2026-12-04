@@ -5,7 +5,8 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 04/01/2025
+ms.date: 12/02/2026
+ai-usage: ai-generated
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType: 
@@ -36,6 +37,9 @@ The source environment in this tutorial can either be an environment controlled 
 - Be sure that both the source and target environments are provisioned in the same region. 
 - For general information on copying environments, go to [Copy an environment](../copy-environment.md).
 - For general information on copying unified environments, go to [Copy a unified environment](../unified-experience/tutorial-copy-lifecycle-services-environment-unified-environment.md).
+
+> [!IMPORTANT]
+> The copy overwrites the operation history in the target environment. Before you start a copy, download any operation logs from the target environment that you want to keep. After the copy completes, the copy operation logs are available in the **Operation History** of the source environment, not the target. Learn more in [Download the copy operation logs](./tutorial-copy-lifecycle-services-environment-unified-environment.md#download-the-copy-operation-logs).
 
 ### Transactional tables
 To ensure that the resulting environment is still functional after the copy is completed, all of the transactional tables must be cleared together. Due to the highly normalized schema of finance and operations apps, skipping even one table in a joined relationship could result in breaking behavior in the user interface and in business logic after the copy finishes.  

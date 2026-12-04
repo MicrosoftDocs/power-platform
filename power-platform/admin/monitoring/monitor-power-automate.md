@@ -50,3 +50,4 @@ Power Automate operational health metrics and recommendations are available in t
 
 ## Known limitations
 - Only user‑authored cloud flows are managed in the **Monitor** area of the Power Platform admin center. Flows that are system‑generated, such as those created automatically when [configuring service‑level agreements](/dynamics365/customer-service/administer/define-service-level-agreements#create-sla-kpis), don't appear in the **Monitor** area.
+- You need to be a system administrator on the environment that the flow is located in to see the name of the flow in the **Power Automate** page of **Monitor**

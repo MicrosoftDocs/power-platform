@@ -5,7 +5,8 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 09/17/2026
+ms.date: 12/02/2026
+ai-usage: ai-generated
 ms.subservice: admin
 ms.author: laswenka
 ms.contributors:
@@ -128,6 +129,22 @@ The following table describes each parameter in the copy request.
 | `ExecuteAdvancedCopyForFinanceAndOperations` | Set to `$true` to perform a transactionless copy that truncates finance and operations transaction tables in the target environment after the copy completes. Only applies when `CopyType` is `"FullCopy"`. |
 
 ---
+
+## Download the copy operation logs
+
+After the copy completes, the operation logs, including the database synchronization logs, are available in the **Operation History** of the source environment. The logs include steps that run in both the source and target environments, but you find them in the source environment, not the target.
+
+To download the logs:
+
+1. Sign in to the source environment's Dataverse organization.
+1. Find and open **Finance and Operation Package Manager App**.
+1. In the left pane, select **Operation History**.
+1. Select the **Operation Name** of the copy operation, and download the operation logs (`operationlogs.zip`).
+
+> [!IMPORTANT]
+> The copy overwrites the operation history in the target environment. Before you start a copy, download any operation logs from the target environment that you want to keep. After the copy completes, download the copy operation logs from the source environment if you need them later.
+
+For more information about operation logs and the information to provide to Microsoft Support, see [FAQs for the Power Platform unified developer experience](../../developer/unified-experience/finance-operations-faq.md#checking-logs-and-history).
 
 ## Different copy or restore scenarios
 
