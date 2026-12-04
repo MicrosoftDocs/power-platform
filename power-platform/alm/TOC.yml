@@ -230,7 +230,7 @@
           items:
             - name: Add a site to a solution
               href: power-pages/power-pages-solutions.md
-            - name: Source control integration (preview)
+            - name: Use Git integration with Power Pages
               href: power-pages/power-pages-source-control.md
             - name: Use environment variables with site settings
               href: power-pages/environment-variables-for-site-settings.md
