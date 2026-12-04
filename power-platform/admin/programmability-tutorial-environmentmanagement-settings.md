@@ -5,7 +5,8 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 09/12/2024
+ms.date: 12/01/2026
+ai-usage: ai-generated
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType: 
@@ -27,11 +28,13 @@ As an example of this scenario, a customer might want to turn on [Storage Shared
 
 ## Step 1. Authenticate using Power Platform API
 
-Use the following PowerShell script to authenticate using Power Platform API.
+Before you start, create an app registration for Power Platform API that has the delegated **EnvironmentManagement.Settings.Read** and **EnvironmentManagement.Settings.ReadWrite** permissions, and grant admin consent for them. For more information, see [Authentication](programmability-authentication-v2.md) and [Permission reference](programmability-permission-reference.md).
+
+Use the following PowerShell script to authenticate using Power Platform API. Replace `<client-id>` with the application (client) ID of your app registration and `<tenant-id>` with your directory (tenant) ID.
 
 ```PowerShell
 Import-Module "MSAL.PS"
-$AuthResult = Get-MsalToken -ClientId '<client id of your Microsoft Entra ID application registration>' -Scope 'https://api.powerplatform.com/.default'
+$AuthResult = Get-MsalToken -ClientId '<client-id>' -TenantId '<tenant-id>' -Scopes 'https://api.powerplatform.com/.default'
 $Headers = @{Authorization = "Bearer $($AuthResult.AccessToken)"}
 ```
 
@@ -55,7 +58,7 @@ try
 {
     # Create the new setting value
     Write-Host "Invoking Create Management Setting for Environment $environmentId with body $body"
-    $apiResponse = Invoke-WebRequest -Method Post -Uri "https://api.powerplatform.com/environmentmanagement/environments/$environmentId/settings/?api-version=2022-03-01-preview" -Headers $Headers -Body $body
+    $apiResponse = Invoke-WebRequest -Method Post -Uri "https://api.powerplatform.com/environmentmanagement/environments/$environmentId/settings/?api-version=2024-10-01" -Headers $Headers -Body $body -ContentType "application/json"
 
     Write-Host "Operation Status: $apiResponse.StatusDescription"
 } 
@@ -79,7 +82,7 @@ Learn more about the Power Platform API reference in [Environment Management Set
 
 ## Step 3. List all management settings for the environment
 
-Use the following PowerShell script to list all of the previously created settings for this environment.
+Use the following PowerShell script to list all of the previously created settings for this environment. The script escapes the `$select` query parameter with a backtick (`` ` ``) so that PowerShell doesn't treat it as a variable.
 
 ```PowerShell
 #Set your environment ID
@@ -89,7 +92,7 @@ try
 {
     # Create the new setting value
     Write-Host "Invoking List Management Settings for Environment $environmentId"
-    $apiResponse = Invoke-WebRequest -Method Get -Uri "https://api.powerplatform.com/environmentmanagement/environments/$environmentId/settings/?api-version=2022-03-01-preview&$select=EnableIpBasedStorageAccessSignatureRule,LoggingEnabledForIpBasedStorageAccessSignature" -Headers $Headers
+    $apiResponse = Invoke-WebRequest -Method Get -Uri "https://api.powerplatform.com/environmentmanagement/environments/$environmentId/settings/?api-version=2024-10-01&`$select=EnableIpBasedStorageAccessSignatureRule,LoggingEnabledForIpBasedStorageAccessSignature" -Headers $Headers
 
     Write-Host $apiResponse
 } 
@@ -130,7 +133,7 @@ try
 {
     # Updating the setting value
     Write-Host "Invoking Update Management Setting for Environment $environmentId with body $body"
-    $apiResponse = Invoke-WebRequest -Method Patch -Uri "https://api.powerplatform.com/environmentmanagement/environments/$environmentId/settings/?api-version=2022-03-01-preview" -Headers $Headers -Body $body
+    $apiResponse = Invoke-WebRequest -Method Patch -Uri "https://api.powerplatform.com/environmentmanagement/environments/$environmentId/settings/?api-version=2024-10-01" -Headers $Headers -Body $body -ContentType "application/json"
 
     Write-Host "Operation Status: $apiResponse.StatusDescription"
 } 

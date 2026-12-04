@@ -5,7 +5,8 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 03/07/2025
+ms.date: 12/01/2026
+ai-usage: ai-generated
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType: 
@@ -86,7 +87,7 @@ pac auth select --name "NameOfProfile"
 > [!div class="mx-imgBorder"] 
 > ![Select an auth profile.](media/appmgmt-tutorial-cli-1.png "Select an auth profile")
 
-For more information, see the [Auth](/powerapps/developer/data-platform/cli/reference/auth-command) article for more in depth examples.
+For more information and examples, see [pac auth](../developer/cli/reference/auth.md).
 
 ---
 
@@ -99,7 +100,7 @@ In this section, we retrieve the list of Applications you can install to a speci
 Now we make our first call to the Power Platform API.  We’ll use the [Get Environment Application Package API](/rest/api/power-platform/appmanagement/applications/get-environment-application-package) to retrieve all of the available packages we can install for the given Dataverse organization. Be sure that the identity you're using, be it a Service Principal or a username/password, has access to Dataverse and the appropriate security role.
 
 ```http
-GET https://api.powerplatform.com/appmanagement/environments/{environmentId}/applicationPackages?api-version=2022-03-01-preview
+GET https://api.powerplatform.com/appmanagement/environments/{environmentId}/applicationPackages?api-version=2024-10-01
 ```
 
 We then parse the response into a typed object using this JSON schema with the 'Parse JSON' action:
@@ -272,13 +273,13 @@ We then parse the response into a typed object using this JSON schema with the '
 Now we can make use of the application verb and list out the available applications that this environment has entitlement to install.
 
 ```cmd
-pac application list --environment-id "YOUR_ENVIRONMENT_ID_HERE"
+pac application list --environment "<environment-id>"
 ```
 
 > [!div class="mx-imgBorder"] 
 > ![List the apps for an environment.](media/appmgmt-tutorial-cli-2.png "List the apps for an environment")
 
-For more information, see the [Auth](/powerapps/developer/data-platform/cli/reference/application-command) article for more in depth examples.
+For more information and examples, see [pac application list](../developer/cli/reference/application.md#pac-application-list).
 
 ---
 
@@ -292,7 +293,7 @@ Now we can take one of the applications from the prior step and install it.  Let
 We make use of the [Install application API](/rest/api/power-platform/appmanagement/applications/install-application-package) endpoint to trigger the installation. Be sure to set the **uniqueName** property to Office365Groups in this example. 
 
 ```http
-POST https://api.powerplatform.com/appmanagement/environments/{environmentId}/applicationPackages/{uniqueName}/install?api-version=2022-03-01-preview
+POST https://api.powerplatform.com/appmanagement/environments/{environmentId}/applicationPackages/{uniqueName}/install?api-version=2024-10-01
 ```
 
 And the request body has the application entry from the earlier step:
@@ -374,13 +375,13 @@ Then we use the Parse JSON action to get the operationID for our subsequent step
 Now we can make use of the application verb and install an app from the output of the prior step.
 
 ```cmd
-pac application install --environment-id "YOUR_ENVIRONMENT_ID_HERE" --application-name "APP_UNIQUE_NAME_HERE"
+pac application install --environment "<environment-id>" --application-name "<application-unique-name>"
 ```
 
 > [!div class="mx-imgBorder"] 
 > ![Trigger install.](media/appmgmt-tutorial-cli-3.png "Trigger install")
 
-For more information, see the [Auth](/powerapps/developer/data-platform/cli/reference/application-command) article for more in depth examples.
+For more information and examples, see [pac application install](../developer/cli/reference/application.md#pac-application-install).
 
 ---
 
@@ -398,7 +399,7 @@ By evaluating the response from polling the OperationID for anything terminal st
 We make use of the [Application Install Status](/rest/api/power-platform/appmanagement/applications/get-application-package-install-status) endpoint to monitor the installation. Be sure to set the **operationId** property to from the prior step. 
 
 ```http
-GET https://api.powerplatform.com/appmanagement/environments/{environmentId}/operations/{operationId}?api-version=2022-03-01-preview
+GET https://api.powerplatform.com/appmanagement/environments/{environmentId}/operations/{operationId}?api-version=2024-10-01
 ```
 
 An example output is shown:
