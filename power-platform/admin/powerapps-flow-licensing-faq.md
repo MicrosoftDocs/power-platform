@@ -274,18 +274,18 @@ Follow these steps to apply unattended RPA add-ons for your flows.
 
 ### What are the licensing details for Microsoft Copilot Studio?
 
-Licensed by tenant, Microsoft Copilot Studio entitles a tenant to 25,000 messages per month. Users in the tenant can create and iterate on topics by describing them, and AI features build them. Generative answers can be used as primary information sources for agents and chatbots, or used when authored topics are unable to address a user's query. As a result, functional bots can be quickly created and deployed without users having to manually author multiple topics. Power Automate for Copilot Studio use rights are limited to cloud flows within the context of Microsoft Copilot Studio bots.  
+Licensed by tenant, Microsoft Copilot Studio entitles a tenant to 25,000 Copilot Credits per month. Users in the tenant can create and iterate on topics by describing them, and AI features build them. Generative answers can be used as primary information sources for agents and chatbots, or used when authored topics are unable to address a user's query. As a result, functional bots can be quickly created and deployed without users having to manually author multiple topics. Power Automate for Copilot Studio use rights are limited to cloud flows within the context of Microsoft Copilot Studio bots.  
 
 - **Entitlements**: Customers who purchase the new Microsoft Copilot Studio receive the following entitlements.
-  - Messages: 25,000 messages per tenant/month
-  - Billed messages definition: Microsoft Copilot Studio messages are the common currency across Microsoft Copilot Studio capabilities. A billed message is a request or message sent to the copilot triggering an action or response. Examples:
-    - User asks copilot when a store is open, and copilot replies with store hours = 1 billed message
-    - Copilot proactively greets the user on a website = 1 billed message
-    - User asks copilot for store hours for the upcoming holiday, and copilot responds using GenAnswers = 2 billed messages.
-  - Message Consumption rates: Customers can use a mix of Regular and Generative AI messages.
-    - Regular (nongenerative AI) = 1 message
-    - Generative AI (Gen AI) answers over your data = two messages
-  - Gen AI-enabled conversations: Consumption rate of two messages when Generative AI is used
+  - Copilot Credits: 25,000 Copilot Credits per tenant/month
+  - Billed Copilot Credits definition: Copilot Credits are the common currency across Microsoft Copilot Studio capabilities. They measure the time and effort the agent needs to retrieve information, respond to prompts, and use actions. Examples:
+    - User asks copilot when a store is open, and copilot replies with store hours = 1 Copilot Credit
+    - Copilot proactively greets the user on a website = 1 Copilot Credit
+    - User asks copilot for store hours for the upcoming holiday, and copilot responds using GenAnswers = 2 Copilot Credits.
+  - Copilot Credit consumption rates: Customers can use a mix of classic and generative AI answers.
+    - Classic answer (nongenerative AI) = 1 Copilot Credit
+    - Generative AI (Gen AI) answers over your data = two Copilot Credits
+  - Gen AI-enabled conversations: Consumption rate of two Copilot Credits when Generative AI is used
   - Copilot: Create and iterate chatbot topics using expanded natural language capabilities
   - Power Automate for Microsoft Copilot: Create cloud flows (Automated, instant, and scheduled flows) within the context of Microsoft Copilot Studio bots
   - Connectors: Standard, Premium, and Custom connectors
