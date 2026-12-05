@@ -23,7 +23,7 @@ Pay-as-you-go allows you to share apps and Power Automate flows with any user in
 
 This plan reduces the overhead of license procurement and lets you manage and split costs across business units by using the cost management reporting capabilities of Azure subscriptions. Pricing information for this plan is available [here.](https://go.microsoft.com/fwlink/?linkid=2169167)
 
-Starting December 1, 2024, pay-as-you go is supported for Copilot Studio messages. This allows customers flexibility to only pay for the message capacity they consume at the end of their monthly billing period after use. This new pay-as-you-go meter requires no upfront license commitment, allowing customers to scale usage and ensure business continuity for mission critical business processes.
+Starting December 1, 2024, pay-as-you go is supported for Copilot Studio. This allows customers flexibility to only pay for the Copilot Credits they consume at the end of their monthly billing period after use. Starting September 1, 2025, Copilot Credits replaced messages as the common currency, with no change to the pay-as-you-go rate. This new pay-as-you-go meter requires no upfront license commitment, allowing customers to scale usage and ensure business continuity for mission critical business processes.
 
 > [!TIP]
 > Check out how T-Mobile is innovating with Power Apps and pay-as-you-go: [T-Mobile adopts Microsoft Power Platform for fast and powerful low-code development](https://customers.microsoft.com/story/1435340411391867976-t-mobile-telecommunications-power-platform).

@@ -27,7 +27,7 @@ Review the prerequisites, identify opportunities, and develop a plan of action t
 
 - [Microsoft 365 Business or Enterprise plan with Teams](/office365/servicedescriptions/teams-service-description)
 - [Copilot Studio](/microsoft-copilot-studio/requirements-licensing-subscriptions) (free license that you must assign to your developers)
-- [Copilot Studio message capacity](/microsoft-copilot-studio/requirements-messages-management)
+- [Copilot Studio Copilot Credits](/microsoft-copilot-studio/requirements-messages-management)
 - [Power Automate Premium or per flow plan](/power-platform/admin/power-automate-licensing/types?tabs=power-automate-premium%2Cpower-automate-process%2Cconnector-types)
 - [Microsoft Power Platform and SAP integration](/power-platform/sap/connect/connect-power-platform-and-sap)
 
@@ -37,7 +37,7 @@ To successfully install and manage **Integration assistant for SAP solutions**, 
 
 - **Administrators**: Ensure admins with the necessary privileges are available to coordinate the assignment of licensing and creation of environments. You need:
   - A Microsoft Entra ID global or tenant user administrator to assign Copilot Studio and Power Automate licensing.
-  - A [Power Platform Administrator](/power-platform/admin) to create environments and assign Copilot Studio message capacity.
+  - A [Power Platform Administrator](/power-platform/admin) to create environments and assign Copilot Credits.
 - **Environments**: Follow [application lifecycle management (ALM)](/power-platform/alm) best practices in [creating and managing environments](/power-platform/admin/create-environment). Also consider:
   - Set up a Power Platform environment with a Dataverse database.
   - Assign environment maker security role privileges, at a minimum, to the user who installs the solutions in that environment.
@@ -46,18 +46,18 @@ To successfully install and manage **Integration assistant for SAP solutions**, 
   - [Microsoft Teams connector](/connectors/teams/).
   - [SAP ERP Connector](/connectors/saperp/).
   - For more information, see [Data loss prevention policies](/power-platform/admin/wp-data-loss-prevention).
-- **Allocate environment capacity**—**Integration assistant for SAP solutions** requires Copilot Studio message capacity in the production environment where the agent is deployed.
+- **Allocate environment capacity**—**Integration assistant for SAP solutions** requires Copilot Credits in the production environment where the agent is deployed.
 
     1. Go to [Power Platform admin center](https://admin.powerplatform.microsoft.com/).
     1. Select **Licensing** on the left pane. In the **Licensing** section, select **Capacity**.
     1. Select **Add-ons**.
     1. Select **Assign to an environment**.
     1. Search for the environment where you want to deploy the **Integration assistant for SAP solutions**.
-    1. Allocate **Microsoft Copilot Studio messages** to the environment.
+    1. Allocate **Copilot Credits** to the environment.
     
 For more information, see:
 
-- [Copilot Studio messages and capacity management](/microsoft-copilot-studio/requirements-sessions-management)
+- [Manage Copilot Credits and capacity for Copilot Studio](/power-platform/admin/manage-copilot-studio-copilot-credits-capacity)
 - [Work with Power Platform environments](/microsoft-copilot-studio/environments-first-run-experience)
 
 ## Step 2: Create connections (optional)

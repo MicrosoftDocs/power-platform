@@ -33,7 +33,7 @@ The combination of AI and the ability to directly interact with your SAP system 
 Before setting up the Account assistant for SAP solutions, ensure the following prerequisites are in place:
 
 - Microsoft Copilot Studio licenses for your makers.
-- Microsoft Copilot Studio message capacity *or* pay-as-you-go plan.
+- Copilot Credits capacity *or* pay-as-you-go plan.
 - [Microsoft Power Platform and SAP integration](/power-platform/sap/connect/connect-power-platform-and-sap)
 
 More information:
