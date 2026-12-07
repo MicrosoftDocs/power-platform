@@ -1,5 +1,5 @@
 ---
-title: Metrics for Power Pages
+title: Metrics for Power Pages (preview)
 description: Learn more about the metrics for Power Pages.
 ms.subservice: admin
 ms.component: pa-admin
@@ -15,7 +15,7 @@ contributors:
   - ritwikganni
 ---
 
-# Metrics for Power Pages
+# Metrics for Power Pages (preview)
 
 [!INCLUDE [cc-preview-features-top-note](../../includes/cc-preview-features-top-note.md)]
 
