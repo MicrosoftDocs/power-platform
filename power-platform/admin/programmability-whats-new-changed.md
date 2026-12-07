@@ -5,7 +5,7 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: overview
-ms.date: 11/11/2026
+ms.date: 12/07/2026
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType: 
@@ -15,6 +15,27 @@ search.audienceType:
 # Programmability and extensibility - what's new or changed
 
 Learn about the latest changes and new capabilities for Power Platform APIs and admin SDKs.
+
+## October 2026
+
+| Item | Type | Description |
+|------|------|-------------|
+| List Copilot Settings | API | New endpoint: [List Copilot Settings](/rest/api/power-platform/copilotgovernance/copilot-settings/list-copilot-settings) |
+| Get Copilot Setting | API | New endpoint: [Get Copilot Setting](/rest/api/power-platform/copilotgovernance/copilot-settings/get-copilot-setting) |
+| Update Copilot Setting | API | New endpoint: [Update Copilot Setting](/rest/api/power-platform/copilotgovernance/copilot-settings/update-copilot-setting) |
+| Update Copilot Settings Batch | API | New endpoint: [Update Copilot Settings Batch](/rest/api/power-platform/copilotgovernance/copilot-settings/update-copilot-settings-batch) |
+| Fetch Copilot Settings Summary | API | New endpoint: [Fetch Copilot Settings Summary](/rest/api/power-platform/copilotgovernance/copilot-settings/fetch-copilot-settings-summary) |
+| Generate Licensing Report | API | New endpoint: [Generate Licensing Report](/rest/api/power-platform/copilotstudio/licensing-reports/generate-licensing-report) |
+| Get Licensing Report Operation | API | New endpoint: [Get Licensing Report Operation](/rest/api/power-platform/copilotstudio/licensing-reports/get-licensing-report-operation) |
+| Download Licensing Report File | API | New endpoint: [Download Licensing Report File](/rest/api/power-platform/copilotstudio/licensing-reports/download-licensing-report-file) |
+| Export Metrics | API | New endpoint: [Export Metrics (Preview)](/rest/api/power-platform/monitoringhub/metrics-export/export-metrics) |
+| Search Known Issues | API | New endpoint: [Search Known Issues](/rest/api/power-platform/support/known-issues/search-known-issues) |
+| Get Known Issue | API | New endpoint: [Get Known Issue](/rest/api/power-platform/support/known-issues/get-known-issue) |
+| Send Advisor Chat Message | API | Removed endpoint: Send Advisor Chat Message is no longer available. |
+| Power Platform CLI | SDK | [Monthly release](https://www.nuget.org/packages/Microsoft.PowerApps.CLI.Tool/2.16.1) |
+| Powerplatform-Management (Python) | SDK | [Monthly Release](https://pypi.org/project/powerplatform-management/2.0.3578.333/) |
+| Microsoft.PowerPlatform.Management (C#) | SDK | [Monthly release](https://www.nuget.org/packages/Microsoft.PowerPlatform.Management/2.0.3602.343) |
+| Power Platform for Admins V2 | Connector | [Monthly release](/connectors/powerplatformadminv2/) |
 
 ## September 2026
 
@@ -32,7 +53,7 @@ Learn about the latest changes and new capabilities for Power Platform APIs and 
 
 | Item | Type | Description |
 |------|------|-------------|
-| Send Advisor Chat Message | API | New endpoint: [Send Advisor Chat Message](/rest/api/power-platform/analytics/advisor-chat/send-advisor-chat-message) |
+| Send Advisor Chat Message | API | New endpoint: Send Advisor Chat Message (removed in October 2026) |
 | Get Affected Sites | API | New endpoint: [Get Affected Sites](/rest/api/power-platform/powerpages/websites/get-affected-sites) |
 | Grant Exception | API | New endpoint: [Grant Exception](/rest/api/power-platform/powerpages/websites/grant-exception) |
 | Get Exceptions | API | New endpoint: [Get Exceptions](/rest/api/power-platform/powerpages/websites/get-exceptions) |
