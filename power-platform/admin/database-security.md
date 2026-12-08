@@ -11,7 +11,8 @@ contributors:
   - dasussMS
 ms.component: pa-admin
 ms.topic: concept-article
-ms.date: 09/10/2026
+ms.date: 12/07/2026
+no-loc: JavaScript
 search.audienceType: 
   - admin
 ms.collection:
@@ -67,8 +68,21 @@ If the environment has a Dataverse database, a user must be assigned the System 
 > [!NOTE]
 > The **Environment Admin** role applies only to environments without a Dataverse database. In environments with a Dataverse database, use the **System Administrator** role for full administrative access. Tenant-level roles such as **Power Platform administrator** grant environment management capabilities, but a separate **System Administrator** role assignment is needed to access Dataverse data directly. Learn more in [Use service admin roles to manage your tenant](use-service-admin-role-manage-tenant.md).
 
-Users who make apps that connect to the database and need to create or update entities must have the System Customizer role in addition to the Environment Maker role. The Environment Maker role doesn't have privileges on the environment's data. These security roles do not have the privileges to create or update security roles. 
+### Environment Maker
 
+Users who make apps that connect to the database and need to create or update entities must have the System Customizer role in addition to the **Environment Maker** role. The Environment Maker role doesn't have privileges on the environment's data. These security roles do not have the privileges to create or update security roles. However, users with the Environment Maker role can write JavaScript, such as form event handlers and custom commands, and add them as web resources. 
+
+> [!CAUTION]
+> ** Review custom code before running the app or installing solutions.**
+> 
+> Although the Environment Maker role has limited privileges, custom code that an environment maker adds runs with the privileges of the user who runs the model-driven app. If a system administrator runs the app, the code runs with system administrator privileges.
+>
+> Malicious code can use these privileges to give users unauthorized access or elevated privileges, change Dataverse records, steal user's authentication code or delete data. To reduce this risk:
+>
+> - Install solutions only from trusted sources.
+> - Review web resources and other custom code for malicious code before you install a solution in an environment or let privileged users run the app.
+
+### Pre-defined roles
 The following list provides the predefined security roles in an environment that has a Dataverse database. You can't edit these roles.
 
 - App Opener 
