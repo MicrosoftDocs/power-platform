@@ -98,7 +98,7 @@ Here are some commands that can help unassigning licenses and adding users to th
 
 ```PowerShell
 ##
-#Install and import AzureAD PowerShell module prior to running these commands
+#Install the Microsoft Graph PowerShell SDK prior to running these commands
 ##
 ##You may be able to get a list of users, that have been auto-assigned a 
 ##license directly, via Microsoft Admin Center. Follow instructions at 
@@ -113,32 +113,26 @@ Here are some commands that can help unassigning licenses and adding users to th
 ##immediate license assignment. Refer to https://learn.microsoft.com/en-us/entra/identity/users/licensing-group-advanced for more information
 #############################################>
 
-$Credential = Get-Credential
-
-# Connect to Azure AD
-Connect-AzureAD -Credential $Credential
+# Connect to Microsoft Graph
+Connect-MgGraph -Scopes "User.ReadWrite.All", "GroupMember.ReadWrite.All", "Organization.Read.All"
 
 #The user that will get a group based license
-$LicensedUser = Get-AzureADUser -SearchString "<UPN, display name or object ID of the user for which you want to assign a license>"
+$LicensedUser = Get-MgUser -UserId "<UPN or object ID of the user for which you want to assign a license>"
 
 #The group that has the license assigned
-$LicensedGroup = Get-AzureADGroup -SearchString "<Object ID or name of the group that has a relevant license assigned>"
+$LicensedGroup = Get-MgGroup -GroupId "<Object ID of the group that has a relevant license assigned>"
 
 #SKU part number of the sku that needs to be unassigned (Power Apps Premium)
 $SkuPartName = "POWERAPPS_PER_USER"
 
 #Get the SkuID of the license that needs to be unassigned from the user
-$LicenseSku = Get-AzureADSubscribedSku | Where-Object {$_.SkuPartNumber -eq $SkuPartName}
-
-#Create the AssignedLicenses Object, used for removing direct license assignment from the user
-$LicensesToRemove = New-Object -TypeName Microsoft.Open.AzureAD.Model.AssignedLicenses
-$LicensesToRemove.RemoveLicenses = $LicenseSku.SkuId
+$LicenseSku = Get-MgSubscribedSku -All | Where-Object {$_.SkuPartNumber -eq $SkuPartName}
 
 #Remove directly assigned license from the user
 #Note that this command will result in an error if the user does not have the relevant license assigned directly
-Set-AzureADUserLicense -ObjectId $LicensedUser.ObjectId -AssignedLicenses $LicensesToRemove
+Set-MgUserLicense -UserId $LicensedUser.Id -AddLicenses @() -RemoveLicenses @($LicenseSku.SkuId)
 
 #Add user to a licensed group
-Add-AzureADGroupMember -ObjectId $LicensedGroup.ObjectId -RefObjectId $LicensedUser.ObjectId
+New-MgGroupMember -GroupId $LicensedGroup.Id -DirectoryObjectId $LicensedUser.Id
 
 ```
