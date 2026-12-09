@@ -5,8 +5,9 @@ author: caburk
 ms.author: caburk
 ms.reviewer: pehecke
 ms.topic: overview
-ms.date: 10/28/2026
+ms.date: 12/09/2026
 ms.custom: 
+ai-usage: ai-assisted
 ---
 
 # Extend pipelines in Power Platform
@@ -31,7 +32,14 @@ When enabled, each extension inserts a custom step at a different point within a
 
 - **Is Delegated Deployment** carries out deployments by using a service principal or pipeline stage owner’s identity instead of the requesting maker’s identity. This identity ensures makers can request deployments without elevated (or any) access within target environments. This extension requires approval from an authorized identity.
 
+- **Pre-Approval Step Required** pauses a delegated deployment before it's sent for approval. Your extensions can review the request or update its deployment settings and solution parameters first. To enable this extension, set **Pre-Approval Step Required** to **Yes** on the deployment stage. This setting is available only for stages that use delegated deployment.
+
 - **Pre-deployment Step Required** provides additional flexibility to insert a custom step after a deployment is approved. For example, use it if a final approval is required.
+
+When all optional steps are enabled, they run in this order: pre-export, pre-approval, approval, and then pre-deployment.
+
+> [!IMPORTANT]
+> The pre-approval step requires Power Platform Pipelines (Microsoft App Deployment Anchor Solution) package version **9.2.26121.261207023** or newer.
 
 :::image type="content" source="media/three-gated-extensions.png" alt-text="Enable gated extensions":::
 
@@ -49,13 +57,16 @@ The following tables indicate triggers and actions required for each extension. 
 | Gated extension | Step started trigger  | Step completed trigger | Unbound action | Connection to use |
 | --- | --- | --- | --- | --- |
 | Pre-export step required | OnDeploymentRequested | N/A | UpdatePreExportStepStatus | Any identity with access to update the deployment stage run record |
-| Is delegated deployment | OnApprovalStarted | OnDeploymentCompleted | Create a connection as the service principal or pipeline stage owner as configured on the pipeline stage. The pipeline stage owner must be an owner of the service principal in Microsoft Entra ID. |
+| Pre-approval step required | OnPreApprovalStarted | OnPreApprovalCompleted | UpdatePreApprovalStatus | Any identity with access to update the deployment stage run record |
+| Is delegated deployment | OnApprovalStarted | OnDeploymentCompleted | UpdateApprovalStatus | Create a connection as the service principal or pipeline stage owner as configured on the pipeline stage. The pipeline stage owner must be an owner of the service principal in Microsoft Entra ID. |
 | Predeployment step required | OnPreDeploymentStarted | OnPreDeploymentCompleted | UpdatePreDeploymentStepStatus | Any identity with access to update the deployment stage run record |
 
 > [!NOTE]
 > OnDeploymentRequested triggers for all deployments.
 
-:::image type="content" source="media/extensibility-flow-diagram.png" alt-text="Deployment to first stage diagram":::
+The following diagram shows a deployment to the first stage with all optional gated extensions enabled. Rounded nodes represent events or final states, and diamonds represent unbound actions or deployment outcomes.
+
+:::image type="content" source="media/extensibility-flow-diagram.png" alt-text="Flowchart of first-stage deployment events and actions, with pre-export, pre-approval, approval, and pre-deployment gates leading to success or failure.":::
 
 ## Triggers
 
@@ -64,8 +75,10 @@ Power Automate cloud flows in the pipelines host environment offer triggers unde
 - **Catalog**: Microsoft Dataverse Common.
 - **Category**: Power Platform Pipelines.
 - **Table name**: (None).
-- **Action name**: Select an option from the list. Pipelines provide the following custom actions that create a trigger in Power Automate cloud flows. Approval and OnPreDeployment* related events trigger only when you enable the corresponding extension.
+- **Action name**: Select an option from the list. Pipelines provide the following custom actions that create a trigger in Power Automate cloud flows. Approval, OnPreApproval*, and OnPreDeployment* related events trigger only when you enable the corresponding extension.
   `OnDeploymentRequested`  
+  `OnPreApprovalStarted`  
+  `OnPreApprovalCompleted`  
   `OnApprovalStarted`  
   `OnApprovalCompleted`  
   `OnPreDeploymentStarted`  
@@ -76,6 +89,12 @@ Power Automate cloud flows in the pipelines host environment offer triggers unde
 Here's a screenshot of a trigger.
 
 :::image type="content" source="media/pipelines-triggers.png" alt-text="Pipelines triggers in Power Automate":::
+
+### Pre-approval events
+
+When a deployment reaches a stage with **Pre-Approval Step Required** enabled, the pipeline pauses and raises the `OnPreApprovalStarted` business event. The event includes the run details, artifact download links, deployment settings JSON, and solution parameters. Use these details in your extension to review the request or update its deployment settings and solution parameters before approval.
+
+After your extension approves the pre-approval step by calling `UpdatePreApprovalStatus`, the pipeline raises `OnPreApprovalCompleted` and moves on to the approval step.
 
 ### Trigger conditions
 
@@ -109,7 +128,7 @@ After running the desired logic in cloud flows, use the **Perform an unbound act
 
 These parameters are available across the actions for the corresponding gated extensions:  
 
-- `UpdatePreExportStepStatus`, `UpdateApprovalStatus`, and `PreDeploymentStepStatus`:
+- `UpdatePreExportStepStatus`, `UpdatePreApprovalStatus`, `UpdateApprovalStatus`, and `UpdatePreDeploymentStepStatus`:
   - `10` is the pending status set by the system.
   - `20` for completing the step.
   - `30` for rejecting the step. The deployment doesn't proceed and the system sets the status to failed. You can also add both maker-facing and admin-facing comments to indicate the reason for rejection.
