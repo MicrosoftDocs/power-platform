@@ -8,6 +8,7 @@ ms.reviewer: joshuapa
 ms.date: 06/18/2025
 ms.subservice: power-fx
 ms.author: gregli
+no-loc: [Boolean, Choice, Color, Currency, Date, DateTime, Decimal, Dynamic, UntypedObject, Float, GUID, Hyperlink, Image, Media, Number, Record, "Record reference", Table, Text, Time, Void, Yes/No, "Two option"]
 search.audienceType:
   - maker
 contributors:
