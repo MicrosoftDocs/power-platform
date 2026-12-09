@@ -67,14 +67,14 @@ The units of measure and the reporting frequency impact the granular billed quan
 There are three types of units of measure: 
 
 - **Unique users**, which are measured in numbers.
-- **Agent usage**, which is measured in messages.
+- **Agent usage**, which is measured in Copilot Credits.
 - **Dataverse capacity**, which is measured in gigabytes.
 
 For the Power Apps per-app meter, you'll see the number of unique users in the report, which is a numeric quantity, such as 15. This means that a total of 15 unique users ran at least one app or portal in a month.
 
 For Dataverse capacity add-on meters, units are in gigabytes per month, with three usage reports sent to Azure every 24 hours. In your report, you'll see capacity distribution across database, files, and logs based on your consumption. 
 
-For agent meters, units are in messages consumed, which is a numeric quantity like 32. This means that a total of 32 messages units have been consumed. 
+For agent meters, units are in Copilot Credits consumed, which is a numeric quantity like 32. This means that a total of 32 Copilot Credits have been consumed. Starting September 1, 2025, Copilot Credits replaced messages as the unit for agents. For more information, see [Copilot Studio licensing](/microsoft-copilot-studio/billing-licensing).
 
 ## How to manage costs
 
