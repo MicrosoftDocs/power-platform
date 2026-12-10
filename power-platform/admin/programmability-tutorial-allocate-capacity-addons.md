@@ -5,7 +5,8 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 12/04/2025
+ms.date: 12/04/2026
+ai-usage: ai-generated
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType: 
@@ -71,28 +72,36 @@ Load your PowerShell console and execute the following commands to allocate add-
 
 For a list of all add-on types, see [Definitions: External Currency Type](/rest/api/power-platform/licensing/currency-allocation/get-currency-allocation-by-environment#externalcurrencytype).
 
-```powershell
-#Install the module
-Install-Module -Name Az.Accounts
+> [!NOTE]
+> This script requires the [Power Platform CLI](../developer/cli/introduction.md#install-microsoft-power-platform-cli). It uses the [pac auth token](../developer/cli/reference/auth.md#pac-auth-token) command to get an access token for the Power Platform API.
 
+```powershell
 # Set variables for your session
-$TenantId = "YOUR_TENANT_GUID_FROM_Microsoft Entra ID"
 $EnvironmentId = "YOUR_POWER_PLATFORM_ENVIRONMENT_ID_HERE"
 
 Write-Host "Creating a session against the Power Platform API"
 
-Connect-AzAccount
-$AccessToken = Get-AzAccessToken -TenantId $TenantId -ResourceUrl "https://api.powerplatform.com/"
+# Sign in interactively (opens a browser). If you already have an authentication profile for your tenant, skip this command.
+pac auth create
 
-$headers = @{ 'Authorization' = 'Bearer '+$AccessToken.Token }
+# Get an access token for the Power Platform API from the selected authentication profile.
+# The pattern extracts the token from the command output.
+$tokenOutput = pac auth token | Out-String
+$AccessToken = [regex]::Match($tokenOutput, 'eyJ[\w-]+\.[\w-]+\.[\w-]+').Value
+
+$headers = @{ 'Authorization' = 'Bearer ' + $AccessToken }
 $headers.Add('Content-Type', 'application/json')
 
-$patchRequestBody =  "{`"currencyAllocations`": `"[{currencyType: `"PowerAutomatePerProcess`", allocated:1}]`" }"
+$patchRequestBody = @{
+    currencyAllocations = @(
+        @{ currencyType = "PowerAutomatePerProcess"; allocated = 1 }
+    )
+} | ConvertTo-Json -Depth 3
 
 Write-Host "Calling patch to adjust add-on allocations..."
 
-$patchRequestResponse = Invoke-RestMethod -Method Patch -Uri "https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2022-03-01-preview" 
--Headers $headers -Body $patchRequestBody
+$patchRequestResponse = Invoke-RestMethod -Method Patch -Uri "https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2024-10-01" `
+    -Headers $headers -Body $patchRequestBody
 
 $patchRequestResponse
 
@@ -128,28 +137,36 @@ Add a new action to the canvas, searching for "Allocate and deallocate the curre
 ### Unassign an add-on using PowerShell
 Use the following script to unassign an add-on.  You must change the **environmentID** to one that matches your environment.
 
-```powershell
-#Install the module
-Install-Module -Name Az.Accounts
+> [!NOTE]
+> This script requires the [Power Platform CLI](../developer/cli/introduction.md#install-microsoft-power-platform-cli). It uses the [pac auth token](../developer/cli/reference/auth.md#pac-auth-token) command to get an access token for the Power Platform API.
 
+```powershell
 # Set variables for your session
-$TenantId = "YOUR_TENANT_GUID_FROM_Microsoft Entra ID"
 $EnvironmentId = "YOUR_POWER_PLATFORM_ENVIRONMENT_ID_HERE"
 
 Write-Host "Creating a session against the Power Platform API"
 
-Connect-AzAccount
-$AccessToken = Get-AzAccessToken -TenantId $TenantId -ResourceUrl "https://api.powerplatform.com/"
+# Sign in interactively (opens a browser). If you already have an authentication profile for your tenant, skip this command.
+pac auth create
 
-$headers = @{ 'Authorization' = 'Bearer '+$AccessToken.Token }
+# Get an access token for the Power Platform API from the selected authentication profile.
+# The pattern extracts the token from the command output.
+$tokenOutput = pac auth token | Out-String
+$AccessToken = [regex]::Match($tokenOutput, 'eyJ[\w-]+\.[\w-]+\.[\w-]+').Value
+
+$headers = @{ 'Authorization' = 'Bearer ' + $AccessToken }
 $headers.Add('Content-Type', 'application/json')
 
-$patchRequestBody =  "{`"currencyAllocations`": `"[{currencyType: `"PowerAutomatePerProcess`", allocated:0}]`" }"
+$patchRequestBody = @{
+    currencyAllocations = @(
+        @{ currencyType = "PowerAutomatePerProcess"; allocated = 0 }
+    )
+} | ConvertTo-Json -Depth 3
 
 Write-Host "Calling patch to adjust add-on allocations..."
 
-$patchRequestResponse = Invoke-RestMethod -Method Patch -Uri "https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2022-03-01-preview" 
--Headers $headers -Body $patchRequestBody
+$patchRequestResponse = Invoke-RestMethod -Method Patch -Uri "https://api.powerplatform.com/licensing/environments/$EnvironmentId/allocations?api-version=2024-10-01" `
+    -Headers $headers -Body $patchRequestBody
 
 $patchRequestResponse
 ```

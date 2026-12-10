@@ -5,7 +5,8 @@ author: laneswenka
 ms.reviewer: ellenwehrle
 ms.component: pa-admin
 ms.topic: reference
-ms.date: 06/01/2026
+ms.date: 12/04/2026
+ai-usage: ai-generated
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType:
@@ -59,17 +60,17 @@ First, authenticate and retrieve the available role definitions to confirm the c
 
 # [PowerShell](#tab/PowerShell)
 
+> [!NOTE]
+> The PowerShell examples in this tutorial require the [Power Platform CLI](../developer/cli/introduction.md#install-microsoft-power-platform-cli). They use the [pac auth token](../developer/cli/reference/auth.md#pac-auth-token) command to get an access token for the Power Platform API.
+
 ```powershell
-# Install the Az.Accounts module if not already installed
-Install-Module -Name Az.Accounts
+# Sign in interactively (opens a browser). If you already have an authentication profile for your tenant, skip this command.
+pac auth create
 
-# Set your tenant ID
-$TenantId = "YOUR_TENANT_ID"
-
-# Authenticate and obtain an access token
-Connect-AzAccount
-$secureToken = (Get-AzAccessToken -TenantId $TenantId -ResourceUrl "https://api.powerplatform.com/").Token
-$AccessToken = [System.Net.NetworkCredential]::new("", $secureToken).Password
+# Get an access token for the Power Platform API from the selected authentication profile.
+# The pattern extracts the token from the command output.
+$tokenOutput = pac auth token | Out-String
+$AccessToken = [regex]::Match($tokenOutput, 'eyJ[\w-]+\.[\w-]+\.[\w-]+').Value
 
 $headers = @{ 'Authorization' = 'Bearer ' + $AccessToken }
 $headers.Add('Content-Type', 'application/json')

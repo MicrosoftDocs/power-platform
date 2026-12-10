@@ -3,7 +3,7 @@ title: Download Copilot Credit usage reports (preview)
 description: Learn how to submit, poll, and download Copilot Credit usage reports with Power Automate, the Power Platform CLI, and PowerShell, and then act on the report rows.
 ms.component: pa-admin
 ms.topic: tutorial
-ms.date: 11/18/2026
+ms.date: 12/04/2026
 author: gmosleymsft
 ms.author: gmosley
 ms.reviewer: ellenwehrle
@@ -69,7 +69,7 @@ For the complete list of columns in each report, see [Download Licensing Report 
 | Power Automate | A Power Automate license that includes standard connectors, and permission to create a [Power Platform for Admins V2](/connectors/powerplatformadminv2/) connection with an **OAuth Connection** authentication type. |
 | Copilot Studio workflows | Access to Copilot Studio with permission to create workflows, a [Power Platform for Admins V2](/connectors/powerplatformadminv2/) connection with an **OAuth Connection** authentication type, and sufficient Copilot Credits to run the workflow. |
 | Power Platform CLI | [PowerShell 7](/powershell/scripting/install/installing-powershell) and the latest [Microsoft Power Platform CLI](/power-platform/developer/cli/introduction#install-microsoft-power-platform-cli). |
-| PowerShell (REST) | [PowerShell 7](/powershell/scripting/install/installing-powershell) and the [Azure CLI](/cli/azure/install-azure-cli). |
+| PowerShell (REST) | [PowerShell 7](/powershell/scripting/install/installing-powershell) and the latest [Microsoft Power Platform CLI](../developer/cli/introduction.md#install-microsoft-power-platform-cli). |
 
 ### Handle service protection responses
 
@@ -594,7 +594,7 @@ else {
 
 ### [PowerShell (REST)](#tab/powershell)
 
-This example calls the Power Platform API directly with `Invoke-WebRequest`, which is useful when you can't install the Power Platform CLI or want JSON output. It obtains a delegated user token through the Azure CLI and follows the `Location` and `Retry-After` headers returned by the service, as described in the API reference:
+This example calls the Power Platform API directly with `Invoke-WebRequest`, which is useful when you need to honor dynamic response headers or want JSON output. It gets a delegated user token by using the Power Platform CLI [pac auth token](../developer/cli/reference/auth.md#pac-auth-token) command and follows the `Location` and `Retry-After` headers returned by the service, as described in the API reference:
 
 | Step | API operation |
 | --- | --- |
@@ -604,20 +604,20 @@ This example calls the Power Platform API directly with `Invoke-WebRequest`, whi
 
 ### Step 1: Sign in
 
-Install the [Azure CLI](/cli/azure/install-azure-cli), and then sign in with an account that has one of the [required roles](#prerequisites):
+[Install the Power Platform CLI](../developer/cli/introduction.md#install-microsoft-power-platform-cli). Then create an authentication profile for your tenant, and sign in with an account that has one of the [required roles](#prerequisites):
 
 ```powershell
-az login --tenant "<directory (tenant) ID>" --allow-no-subscriptions
+pac auth create --name LicensingReports --tenant "<directory (tenant) ID>"
+pac auth select --name LicensingReports
 ```
 
 ### Step 2: Run the script
 
-Save the following script as `Get-CopilotCreditReport-Rest.ps1`, and then run it with `pwsh ./Get-CopilotCreditReport-Rest.ps1 -TenantId "<directory (tenant) ID>"`.
+Save the following script as `Get-CopilotCreditReport-Rest.ps1`, and then run it with `pwsh ./Get-CopilotCreditReport-Rest.ps1`.
 
 ```powershell
 #requires -Version 7.0
 param(
-    [Parameter(Mandatory)] [string] $TenantId,
     [ValidateSet("FeatureDetailsPerResource", "BillingDetailsPerEnvironment")]
     [string] $ReportName = "FeatureDetailsPerResource",
     [ValidateSet("Daily", "Summary")]
@@ -722,10 +722,12 @@ function Get-OptionalLabel(
     return $Fallback
 }
 
-# Get a delegated user token for the Power Platform API.
-$token = az account get-access-token --resource "https://api.powerplatform.com" --tenant $TenantId --query accessToken -o tsv
+# Get a delegated user token for the Power Platform API from the selected Power Platform CLI
+# authentication profile. The pattern extracts the token from the command output.
+$tokenOutput = pac auth token | Out-String
+$token = [regex]::Match($tokenOutput, 'eyJ[\w-]+\.[\w-]+\.[\w-]+').Value
 if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($token)) {
-    throw "Couldn't get a token. Run 'az login --tenant $TenantId --allow-no-subscriptions' and try again."
+    throw "Couldn't get a token. Run 'pac auth create' or 'pac auth select' to sign in, and try again."
 }
 $headers = @{ Authorization = "Bearer $token" }
 
