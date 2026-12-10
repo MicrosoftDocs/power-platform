@@ -4,10 +4,11 @@ description: Provides information about Power Apps US Government service descrip
 author: carrema
 ms.component: pa-admin
 ms.topic: how-to
-ms.date: 11/10/2026
+ms.date: 12/08/2026
 ms.subservice: admin
 ms.author: macarrer
 ms.reviewer: ellenwehrle
+ai-usage: ai-assisted
 search.audienceType: 
   - admin
 ms.contributors:
@@ -260,5 +261,6 @@ Having a problem with your service? You can create a support request to get the 
 More information: [Contact Technical Support](get-help-support.md)
 
 ### Related content
+[Manage the FedRAMP compliance setting for Power Platform integrations](federal-compliance-setting.md) <br />
 [Microsoft Power Automate US Government](/power-automate/us-govt) <br />
 [Dynamics 365 US Government](./microsoft-dynamics-365-government.md)

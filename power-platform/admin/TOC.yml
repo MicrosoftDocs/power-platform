@@ -1314,6 +1314,8 @@
         - name: Datacenter regions
           href: new-datacenter-regions.md
           items:
+            - name: FedRAMP compliance setting
+              href: federal-compliance-setting.md
             - name: Power Platform and Dynamics 365 macro regions
               href: macro-regions.md
             - name: Australia

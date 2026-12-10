@@ -1,7 +1,7 @@
 ---
 title: Default settings
 description: Learn which Business Applications in Work IQ settings are on by default and how to manage them.
-ms.date: 11/17/2026
+ms.date: 12/08/2026
 ms.topic: concept-article
 ai-usage: ai-assisted
 author: NHelgren
@@ -124,6 +124,7 @@ Use the app-level setting to manage whether a model-driven app's tables, forms, 
 
 ## Related content
 
+- [Manage the FedRAMP compliance setting for Power Platform integrations](../federal-compliance-setting.md)
 - [Agent Builder in Microsoft 365 Copilot](/microsoft-365/copilot/extensibility/agent-builder)
 - [Compliance and data privacy](../wp-compliance-data-privacy.md)
 - [Power Platform and Dynamics 365 macro region geography](../macro-regions.md)
