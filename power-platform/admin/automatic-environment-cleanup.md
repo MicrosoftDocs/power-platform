@@ -3,7 +3,7 @@ title: Automatic deletion of Power Platform environments
 description: Learn about the automatic processes that identify and disable Power Platform environments and how you can prevent them from being deleted.
 ms.component: pa-admin
 ms.topic: how-to
-ms.date: 10/08/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 ms.subservice: admin
 author: matapg007
@@ -14,6 +14,7 @@ search.audienceType:
 ms.custom: bap-template
 contributors:
   - iscohen-microsoft
+  - sidhartg
 ms.contributors:
   - albatist 
 ---
@@ -157,7 +158,7 @@ A warning message appears on the **Environments** list page and **Environment** 
 > [!IMPORTANT]
 > The inactivity-based cleanup described in this section is separate from the [deprecation of Dataverse for Teams environments](../important-changes-coming.md#deprecation-of-microsoft-dataverse-for-teams-environments). Regardless of activity, Dataverse for Teams environments that aren't upgraded to Dataverse are suspended on [!INCLUDE [dv4t-env-suspension-date](../includes/dv4t-env-suspension-date.md)] and decommissioned on [!INCLUDE [dv4t-env-decommision-date](../includes/dv4t-env-decommision-date.md)]. Until the suspension date, the inactivity schedule in this section continues to apply.
 
-Power Platform automatically removes [Microsoft Dataverse for Teams environments](about-teams-environment.md) from your tenant that are left inactive. An environment is first disabled after 90 days of inactivity. And then, deleted if administrators don't take any action and the environment is left disabled for 30 days. Administrators have seven days to recover deleted environments.
+Power Platform automatically removes [Microsoft Dataverse for Teams environments](about-teams-environment.md) from your tenant that are inactive. An environment is first disabled after 30 days of inactivity. Then, the environment is deleted if administrators don't take any action and the environment is left disabled for 30 days. Administrators have seven days to recover deleted environments.
 
 A disabled or deleted environment doesn't affect any other Microsoft Teams assets (Teams, channels, SharePoint sites, Teams-connected sites, and so on) and applies only to Dataverse integrations. This cleanup process is automatic. If you no longer need an inactive Dataverse for Teams environment, you don't need to do anything.
 
@@ -171,12 +172,12 @@ The following table describes the schedule of notifications and actions for Data
 
 | State of Dataverse for Teams | Power Platform action |
 | --- | --- |
-| 83 days after no [user activity](#definition-of-user-activity) | Send a warning that the environment will be disabled. Update the environment state on the Environments list page and the Environment page. |
-| 87 days after no user activity | Send a warning that the environment will be disabled. Update the inactive environment state on the Environments list pages and the Environment page. |
-| 90 days after no user activity | Disable the environment. Send a notice that the environment has been disabled. Update the disabled environment state on the Environments list page and the Environment page. |
-| 113 days after no user activity | Send a warning that the environment will be deleted. Update the disabled environment state on the Environments list page and the Environment page. |
-| 117 days after no user activity | Send a warning that the environment will be deleted. Update the disabled environment state on the Environments list page and the Environment page. |
-| 120 days after no user activity | Delete the environment. Send a notice that the environment has been deleted. |
+| 23 days after no [user activity](#definition-of-user-activity) | Send a warning that the environment will be disabled. Update the environment state on the **Environments** list page and the **Environment** page. |
+| 27 days after no user activity | Send a warning that the environment will be disabled. Update the inactive environment state on the **Environments** list pages and the **Environment** page. |
+| 30 days after no user activity | Disable the environment. Send a notice that the environment is disabled. Update the disabled environment state on the **Environments** list page and the **Environment** page. |
+| 53 days after no user activity | Send a warning that the environment will be deleted. Update the disabled environment state on the **Environments** list page and the **Environment** page. |
+| 57 days after no user activity | Send a warning that the environment will be deleted. Update the disabled environment state on the **Environments** list page and the **Environment** page. |
+| 60 days after no user activity | Delete the environment. Send a notice that the environment is deleted. |
 
 **Environment state on the Environments list page in Power Platform admin center**
 :::image type="content" source="media/inactive-teams-environment/inactive-environment-state.png" alt-text="Screenshot of the Environments list page in Power Platform admin center, with the environment state column highlighted.":::
