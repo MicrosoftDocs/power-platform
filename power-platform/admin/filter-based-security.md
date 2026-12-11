@@ -3,7 +3,7 @@ title: Filter-based security in Microsoft Dataverse (preview)
 description: Learn how filter-based security grants row-level access in Microsoft Dataverse.
 ms.component: pa-admin
 ms.topic: concept-article
-ms.date: 09/30/2026
+ms.date: 12/09/2026
 author: paulliew
 ms.subservice: admin
 ms.author: paulliew
@@ -107,7 +107,6 @@ When you create a Dataverse table, select **Filtered** as the ownership type. Fo
 After you create the table:
 
 1. Create one or more [Record Filters](/power-apps/maker/data-platform/filtered-view-record-ownership#create-filters).
-1. Create [Entity Record Filters](/power-apps/maker/data-platform/filtered-view-record-ownership#create-an-entity-record-filter) to associate the filters with the table.
 1. Grant the generated [filter privileges through security roles](/power-apps/maker/data-platform/filtered-view-record-ownership#create-and-assign-a-security-role).
 1. Assign the security roles to users or teams.
 
