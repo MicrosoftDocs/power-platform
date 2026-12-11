@@ -3,7 +3,7 @@ title: Licensing requirements for managed environments
 description: Determine which licenses cover managed environments and prepare users for licensing enforcement.
 ms.component: pa-admin
 ms.topic: concept-article
-ms.date: 08/31/2026
+ms.date: 12/11/2026
 author: mihaelablendea
 ms.author: mihaelab
 ms.reviewer: ellenwehrle
@@ -18,11 +18,15 @@ contributors:
 - mihaelablendea
 - mikferland-msft
 - Greggbarker-MS
+- cwanja-msft
 ---
 
 # Licensing requirements for managed environments
 
 Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio, Copilot Studio for Microsoft 365 Copilot (only for features related to Copilot Studio), Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights. Pay-as-you-go meters for Power Apps per app, Power Pages, and Copilot Studio also qualify. When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters. For example:
+
+> [!IMPORTANT]
+> Meeting the licensing requirements for managed environments doesn't change the licensing requirements for the apps and flows that users run. Running premium apps and flows still requires the appropriate premium user license and usage rights. For example, a Power Automate Premium license doesn't grant rights to run a premium Power Apps app.
 
 - Every user running an app in a managed environment must have one of the following licenses: a Power Apps Premium, a Power Automate Premium license, or a Dynamics 365 Enterprise license that gives premium Power Apps usage rights *. If you use capacity-based licenses, a managed environment must have Power Apps per app plans such as app passes allocated to it. Use of Power Apps capabilities included with Dynamics 365 Pro licenses must be only within the context of the licensed Dynamics 365 application.
 
