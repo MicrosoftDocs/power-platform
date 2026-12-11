@@ -16,6 +16,7 @@ ms.collection:
 ms.contributors:
   - cwanja-msft
   - abhijp  
+ms.subservice: admin
 ---
 
 # Tenant settings

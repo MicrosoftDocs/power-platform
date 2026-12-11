@@ -7,6 +7,7 @@ author: johnehart
 ms.author: johhar
 ms.reviewer: ellenwehrle
 ai-usage: ai-assisted
+ms.subservice: admin
 ---
 
 # Agentic Support frequently asked questions

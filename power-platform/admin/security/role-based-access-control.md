@@ -9,6 +9,7 @@ ms.date: 12/11/2026
 ms.author: laswenka
 ms.reviewer: ellenwehrle
 
+ms.subservice: admin
 ---
 
 # Role-based access control for Power Platform admin center (preview)

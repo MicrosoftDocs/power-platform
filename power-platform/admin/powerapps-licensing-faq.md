@@ -5,7 +5,7 @@ author: amchern
 ms.date: 10/08/2026
 ms.reviewer: ellenwehrle
 ms.topic: faq
-ms.subservice:
+ms.subservice: admin
 ms.author: amchern
 contributors:
   - sandhangitms

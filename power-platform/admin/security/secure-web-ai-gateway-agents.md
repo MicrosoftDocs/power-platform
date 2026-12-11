@@ -9,6 +9,7 @@ ms.reviewer: ellenwehrle
 ms.custom:
   - template-overview
   - bap-template
+ms.subservice: admin
 ---
 
 # Configure Global Secure Access, the Secure Web, and AI Gateway for agents

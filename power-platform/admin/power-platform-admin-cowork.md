@@ -2,12 +2,12 @@
 title: Power Platform Admin in Cowork (preview)
 description: Learn how to install Power Platform Admin (preview) for Copilot Cowork users and connect to Power Platform for Admins V2.
 ms.topic: how-to
-ms.service: power-platform
 ms.date: 10/23/2026
 ai-usage: ai-assisted
 author: Greggbarker-MS
 ms.author: grbarker
 ms.reviewer: ellenwehrle
+ms.subservice: admin
 ---
 
 # Power Platform Admin in Cowork (preview)

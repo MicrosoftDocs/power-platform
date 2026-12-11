@@ -5,7 +5,7 @@ author: ceian
 ms.date: 08/10/2026
 ms.reviewer: ellenwehrle
 ms.topic: how-to
-ms.subservice:
+ms.subservice: admin
 ms.author: ceian
 search.audienceType: 
  - admin

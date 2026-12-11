@@ -10,19 +10,16 @@ ms.contributors:
   - samathur
   - kakazemi
   - lauravasiliums
-  - sericks
-  - syalandur
 contributors:
   - paulliew
   - kavehkazms
   - lauravasiliums
-  - sericks007
-  - syalandur24
   - jordanchodak
 ms.custom:
   - template-how-to
   - sfi-image-nochange
   - template-how-to
+ms.subservice: admin
 ---
 
 # Manage your customer-managed encryption key
@@ -42,7 +39,7 @@ These encryption key operations are available with customer-managed key (CMK):
 - Grant the Power Platform enterprise policy permission to access your key vault.
 - Grant the Power Platform service admin to read the enterprise policy.
 - Apply encryption key to your environment.
-- Revert/remove environment’s CMK encryption to Microsoft-managed key.
+- Revert/remove environment's CMK encryption to Microsoft-managed key.
 - Change key by creating a new enterprise policy, removing the environment from CMK and reapply CMK with new enterprise policy.
 - Lock CMK environments by revoking CMK key vault and/or key permissions.
 - Apply a CMK key.
@@ -191,7 +188,7 @@ In Azure, perform the following steps:
 1. Create a key vault using the paid subscription that includes soft-delete and purge protection with the resource group you created in the previous step.
 
    > [!IMPORTANT]
-   > To ensure that your environment is protected from accidental deletion of the encryption key, the key vault must have soft-delete and purge protection enabled. You won’t be able to encrypt your environment with your own key without enabling these settings. More information: [Azure Key Vault soft-delete overview](/azure/key-vault/general/soft-delete-overview) More information: [Create a key vault using Azure portal](/azure/key-vault/general/quick-create-portal)
+   > To ensure that your environment is protected from accidental deletion of the encryption key, the key vault must have soft-delete and purge protection enabled. You won't be able to encrypt your environment with your own key without enabling these settings. More information: [Azure Key Vault soft-delete overview](/azure/key-vault/general/soft-delete-overview) More information: [Create a key vault using Azure portal](/azure/key-vault/general/quick-create-portal)
 
 #### Create a key in the key vault
 
@@ -264,7 +261,7 @@ You can either create a [new key vault and establish a private link connection](
 1. Copy the key vault URL and the encryption key URL to be used for creating the enterprise policy.
 
    > [!NOTE]
-   > Once you've added a private endpoint to your key vault or disabled the public access network, you won’t be able to see the key unless you have the appropriate permission.
+   > Once you've added a private endpoint to your key vault or disabled the public access network, you won't be able to see the key unless you have the appropriate permission.
 1. Create a [virtual network](/azure/virtual-network/quick-create-portal).
 1. Return to your key vault and add [private endpoint connections to your Azure Key vault](/azure/key-vault/general/private-link-service?tabs=portal#establish-a-private-link-connection-to-an-existing-key-vault_).
 
@@ -335,7 +332,7 @@ A deployment is started. When it's done, the enterprise policy is created.
 ### Field definitions for JSON template
 
 - **name**. Name of the enterprise policy. This is the name of the policy that appears in Power Platform admin center.
-- **location**. One of the following. This is the location of the enterprise policy and it must correspond with the Dataverse environment’s region:
+- **location**. One of the following. This is the location of the enterprise policy and it must correspond with the Dataverse environment's region:
 
   - '"unitedstates"'
   - '"southafrica"'
@@ -362,7 +359,7 @@ A deployment is started. When it's done, the enterprise policy is created.
   
 ### Grant enterprise policy permissions to access key vault
 
-Once the enterprise policy is created, the key vault administrator grants the enterprise policy’s managed identity access to the encryption key.
+Once the enterprise policy is created, the key vault administrator grants the enterprise policy's managed identity access to the encryption key.
 
 1. Sign into the [Azure portal](https://ms.portal.azure.com/) and go to **Key vaults**.
 1. Select the key vault where the key was assigned to the enterprise policy.
@@ -397,10 +394,10 @@ Administrators who have Dynamics 365 or Power Platform administration roles can 
 ### Grant reader role to a Power Platform administrator
 
 1. Sign into the [Azure portal](https://ms.portal.azure.com/).
-1. Copy the Power Platform or Dynamics 365 admin’s object ID. To do this:
+1. Copy the Power Platform or Dynamics 365 admin's object ID. To do this:
    1. Go to the **Users** area in Azure.
    1. In the **All users** list, find the user with Power Platform or Dynamics 365 admin permissions using **Search users**.
-   1. Open the user record, on the **Overview** tab copy the user’s **Object ID**. Paste this into a text editor such as NotePad for later.
+   1. Open the user record, on the **Overview** tab copy the user's **Object ID**. Paste this into a text editor such as NotePad for later.
 1. Copy the enterprise policy resource ID. To do this:
    1. Go to **Resource Graph Explorer** in Azure.
    1. Enter `microsoft.powerplatform/enterprisepolicies` in the **Search** box, and then select the **microsoft.powerplatform/enterprisepolicies** resource.
@@ -408,7 +405,7 @@ Administrators who have Dynamics 365 or Power Platform administration roles can 
    1. Locate the enterprise policy where you want to grant access.
    1. Scroll to the right of the enterprise policy and select **See details**.
    1. On the **Details** page, copy the **id**.
-1. Start [Azure Cloud Shell](https://azure.microsoft.com/get-started/azure-portal/cloud-shell/#features), and run the following command replacing *objId* with the user’s object ID and *EP Resource Id* with the `enterprisepolicies` ID copied in the previous steps:
+1. Start [Azure Cloud Shell](https://azure.microsoft.com/get-started/azure-portal/cloud-shell/#features), and run the following command replacing *objId* with the user's object ID and *EP Resource Id* with the `enterprisepolicies` ID copied in the previous steps:
     `New-AzRoleAssignment -ObjectId { objId} -RoleDefinitionName Reader -Scope {EP Resource Id}`
 
 ## Manage environment's encryption
@@ -547,7 +544,7 @@ To change your encryption key, create a new key and a new enterprise policy. You
 
 ### Rotate the environment's encryption key with a new key version
 
-You can change the environment’s encryption key by creating a new key version. When you create a new key version, the new key version is automatically enabled. All the storage resources detect the new key version and start applying it to encrypt your data.
+You can change the environment's encryption key by creating a new key version. When you create a new key version, the new key version is automatically enabled. All the storage resources detect the new key version and start applying it to encrypt your data.
 
 When you modify the key or the key version, the protection of the root encryption key changes, but the data in the storage always remains encrypted with your key. There's no more action required on your part to ensure that your data is protected. Rotating the key version doesn't impact performance. There's no downtime associated with rotating the key version. It can take 24 hours for all the resource providers to apply the new key version in the background. The previous key version **must not be disabled** as it's required for the service to use it for the re-encryption and for the support of database restoration.
 

@@ -2,7 +2,6 @@
 title: Data storage and governance in Power Platform
 description: Learn how data is stored and governed in Power Platform.
 ms.date: 10/01/2026
-ms.service: power-platform
 ms.topic: concept-article
 ms.custom: 
   - "admin-security"

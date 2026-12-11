@@ -13,6 +13,7 @@ contributors:
 ms.reviewer: ellenwehrle
 search.audienceType: 
   - admin
+ms.subservice: admin
 ---
 
 # Types of Power Automate add-ons

@@ -14,6 +14,7 @@ ms.author: matow
 ms.reviewer: ellenwehrle
 search.audienceType: 
   - admin
+ms.subservice: admin
 ---
 
 # When premium flows are subject to license enforcement

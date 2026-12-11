@@ -7,8 +7,7 @@ ms.date: 09/03/2026
 ms.author: ellenwehrle
 ms.reviewer: ellenwehrle
 ms.custom: NewPPAC
-
-
+ms.subservice: admin
 ---
 
 # Overview of the Power Platform admin center

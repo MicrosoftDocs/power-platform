@@ -2,7 +2,6 @@
 title: Monitor Power Automate usage and find flow group candidates
 description: Use the Power Automate Usage page in the Power Platform admin center to see which users and flows are over their daily limits, and find candidates for flow groups.
 author: radioblazer
-ms.service: power-platform
 ms.subservice: admin
 ms.topic: how-to
 ms.date: 09/24/2026

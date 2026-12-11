@@ -3,7 +3,6 @@ title: "Create a Dataverse application user (preview) | Microsoft Docs"
 description: Power Platform API Reference - Create a Dataverse application user
 author: laneswenka
 ms.reviewer: ellenwehrle
-ms.service: power-platform
 ms.component: pa-admin
 ms.topic: reference
 ms.date: 07/23/2024

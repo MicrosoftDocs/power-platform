@@ -7,7 +7,7 @@ ms.reviewer: ellenwehrle
 ms.topic: how-to 
 ms.date: 07/14/2025
 ms.custom: template-how-to
-contributors: sericks007
+ms.subservice: admin
 ---
 # Lock and unlock environments through key vault access
 

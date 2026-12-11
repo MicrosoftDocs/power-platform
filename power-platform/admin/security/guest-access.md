@@ -7,6 +7,7 @@ ms.reviewer: ellenwehrle
 ms.date: 12/02/2026
 ms.topic: how-to
 ai-usage: ai-assisted
+ms.subservice: admin
 ---
 
 # Control guest access in Microsoft Power Platform environments

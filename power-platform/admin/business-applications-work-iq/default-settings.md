@@ -7,6 +7,7 @@ ai-usage: ai-assisted
 author: NHelgren
 ms.author: nhelgren
 ms.reviewer: ellenwehrle
+ms.subservice: admin
 ---
 
 # Business Applications in Work IQ default settings
