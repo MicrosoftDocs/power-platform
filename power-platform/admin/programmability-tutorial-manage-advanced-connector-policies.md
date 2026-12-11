@@ -3,7 +3,7 @@ title: Manage advanced connector policies programmatically
 description: Learn how to create, assign, copy, modify, and remove advanced connector policies (ACP) by using the Power Platform API and the administration (Admin) SDKs for PowerShell, C#, and Python.
 ms.component: pa-admin
 ms.topic: how-to
-ms.date: 11/18/2026
+ms.date: 12/04/2026
 ai-usage: ai-generated
 author: laneswenka
 ms.author: laswenka
@@ -591,8 +591,10 @@ When you replicate a governance baseline to another group, choose how much to co
 
 ### [PowerShell](#tab/powershell)
 
+> [!NOTE]
+> This script requires the [Power Platform CLI](../developer/cli/introduction.md#install-microsoft-power-platform-cli). It uses the [pac auth token](../developer/cli/reference/auth.md#pac-auth-token) command to get an access token for the Power Platform API from the selected authentication profile. If you don't have an authentication profile for your tenant, run `pac auth create` first.
+
 ```powershell
-$tenantId   = "<tenant-id>"
 $apiBaseUrl = "https://api.powerplatform.com"
 $apiVersion = "2024-10-01"
 
@@ -649,9 +651,10 @@ function Sync-ConnectorActions($sourceCm, $targetCm) {
 
 if ($MyInvocation.InvocationName -eq ".") { return }  # dot-sourced: load helpers only
 
-# ---------- Authenticate (requires the Az.Accounts module: Install-Module Az.Accounts -Scope CurrentUser) ----------
-Connect-AzAccount -Tenant $tenantId | Out-Null
-$token = (Get-AzAccessToken -ResourceUrl $apiBaseUrl -AsSecureString).Token | ConvertFrom-SecureString -AsPlainText
+# ---------- Authenticate (requires the Power Platform CLI and a selected authentication profile) ----------
+# The pattern extracts the token from the pac auth token output.
+$tokenOutput = pac auth token | Out-String
+$token = [regex]::Match($tokenOutput, 'eyJ[\w-]+\.[\w-]+\.[\w-]+').Value
 $headers = @{ Authorization = "Bearer $token" }
 
 function Invoke-PpApi($method, $path, $body) {
@@ -765,7 +768,7 @@ for (var i = 0; i < args.Length; i++)
 
 try
 {
-    // ---------- Authenticate (interactive browser sign-in, like Connect-AzAccount) ----------
+    // ---------- Authenticate (interactive browser sign-in) ----------
     var credential = new InteractiveBrowserCredential(new InteractiveBrowserCredentialOptions { TenantId = tenantId });
     var token = await credential.GetTokenAsync(new TokenRequestContext([$"{ApiBaseUrl}/.default"]));
 
@@ -1167,7 +1170,7 @@ def get_assigned_policy_id(api, group_id):
 
 # ---------- Main ----------
 def run(tenant_id, source_group_id, target_group_id, copy_all_rules):
-    # Authenticate (interactive browser sign-in, like Connect-AzAccount)
+    # Authenticate (interactive browser sign-in)
     credential = InteractiveBrowserCredential(tenant_id=tenant_id)
     token = credential.get_token(f"{API_BASE_URL}/.default").token
     api = PowerPlatformApi(token)

@@ -2,12 +2,12 @@
 title: Power Platform and Copilot Studio real-world case studies
 description: Explore real-world Power Platform and Copilot Studio case studies to understand how customers create innovative solutions, improve processes, and achieve goals.
 #customer intent: As a business leader, I want to learn how organizations use Power Platform and Copilot Studio so that I can identify solutions for my own challenges.
-author: robstand
-ms.author: rstand
+author: manuelap-msft
+ms.author: mapichle
 ms.reviewer: jhaskett-msft
 ms.subservice: case-study
 ms.topic: overview
-ms.date: 09/08/2026
+ms.date: 12/10/2026
 ---
 
 # Real-world case studies
@@ -51,6 +51,7 @@ Each case study provides an in-depth look at how organizations build application
 | [John Cockerill streamlines enterprise business processes](engineering-time-tracking.md) | Covers how international engineering company John Cockerill uses Power Platform to develop enterprise apps. |
 | [La Trobe University supercharges academic productivity with AI and Copilot Studio](latrobe-supercharges.md) | Covers how La Trobe University enhances academic productivity and support services with AI and Copilot Studio. |
 | [Lloyds Banking Group bridges language barriers](lloyds-banking-group.md) | Covers how Lloyds Banking Group uses Power Apps and Azure AI services to deliver real-time, inclusive language support in banking. |
+| [LTM transforms HR with Microsoft Copilot Studio](ltm-transforms-hr.md) | Covers how LTM uses Microsoft Copilot Studio to power its RAIma HR assistant, helping 78,000 monthly users manage leave, policies, tickets, and more. |
 | [Telecom provider mobilezone modernizes service delivery using Microsoft Copilot Studio](mobilezone-modernizes-service-delivery.md) | Covers how mobilezone uses Copilot Studio, Dynamics 365, and MCP servers to modernize service delivery, improve customer interactions, and streamline internal operations. |
 | [Nexi Group revolutionizes customer support with Copilot Studio](nexi-revolutionizes-customer-support.md) | Covers how Nexi Group uses Copilot Studio and Azure AI services to streamline customer interactions, reduce contact center workload, and modernize card-service support. |
 | [Rabobank embraces conversational banking with Copilot Studio](rabobank-conversational-banking.md) | Covers how Rabobank uses Copilot Studio to enhance customer service through conversational AI with text and voice-enabled chatbot functionality. |

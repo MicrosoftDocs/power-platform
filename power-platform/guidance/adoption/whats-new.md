@@ -5,7 +5,7 @@ description: Power Platform guidance delivers best practices, fresh insights, an
 author: manuelap-msft
 ms.component: pa-admin
 ms.topic: concept-article
-ms.date: 10/16/2026
+ms.date: 12/10/2026
 ms.subservice: guidance
 ms.author: mapichle
 ms.reviewer: jhaskett
@@ -53,6 +53,10 @@ Relaunch of the [Power Platform adoption guidance](methodology.md).
 ## Customer case studies
 
 [Real-world customer case studies](../case-studies/index.md) provide an in-depth look at how organizations use Power Platform and Copilot Studio to drive digital transformation. Case studies are added regularly. This list highlights articles added over the past year.
+
+### FY27 Q2
+
+- [LTM transforms HR with Microsoft Copilot Studio](../case-studies/ltm-transforms-hr.md)
 
 ### FY27 Q1
 
