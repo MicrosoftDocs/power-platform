@@ -4,7 +4,8 @@ description: Overview of Microsoft Entra setup for calling Power Platform API an
 author: laneswenka
 ms.reviewer: ellenwehrle
 ms.topic: reference
-ms.date: 12/03/2026
+ms.date: 12/04/2026
+ai-usage: ai-generated
 ms.subservice: admin
 ms.author: laswenka
 search.audienceType:
@@ -242,17 +243,22 @@ Interactive authentication opens a browser window for the user to sign in. This 
 
 #### [PowerShell](#tab/powershell-interactive)
 
-```powershell
-# Sign in interactively (opens a browser)
-Connect-AzAccount
+> [!NOTE]
+> This example requires the [Power Platform CLI](../developer/cli/introduction.md#install-microsoft-power-platform-cli). It uses the [pac auth token](../developer/cli/reference/auth.md#pac-auth-token) command to get an access token for the Power Platform API. The C# and Python SDKs get tokens by using their own authentication libraries, so they don't need the CLI.
 
-# Get an access token for the Power Platform API
-$token = Get-AzAccessToken -ResourceUrl "https://api.powerplatform.com"
+```powershell
+# Sign in interactively (opens a browser). If you already have an authentication profile for your tenant, skip this command.
+pac auth create
+
+# Get an access token for the Power Platform API from the selected authentication profile.
+# The pattern extracts the token from the command output.
+$tokenOutput = pac auth token | Out-String
+$accessToken = [regex]::Match($tokenOutput, 'eyJ[\w-]+\.[\w-]+\.[\w-]+').Value
 
 # Call the List Environments endpoint as an example
-$headers = @{ Authorization = "Bearer $($token.Token)" }
+$headers = @{ Authorization = "Bearer $accessToken" }
 $environments = Invoke-RestMethod -Uri "https://api.powerplatform.com/environmentmanagement/environments?api-version=2024-10-01" -Headers $headers
-$environments.value | Format-Table name, properties.displayName
+$environments.value | Format-Table id, displayName
 ```
 
 #### [C# SDK](#tab/csharp-interactive)
@@ -268,7 +274,7 @@ var client = factory.Create("YOUR_CLIENT_ID");
 var environments = await client.Environmentmanagement.Environments.GetAsync();
 foreach (var env in environments.Value)
 {
-    Console.WriteLine($"{env.Name} - {env.Properties.DisplayName}");
+    Console.WriteLine($"{env.Id} - {env.DisplayName}");
 }
 ```
 
@@ -277,9 +283,9 @@ foreach (var env in environments.Value)
 ```python
 import asyncio
 from azure.identity import InteractiveBrowserCredential
-from kiota_authentication_azure import AzureIdentityAuthenticationProvider
-from kiota_http import HttpxRequestAdapter
-from mspp_management import ServiceClientBase
+from kiota_authentication_azure.azure_identity_authentication_provider import AzureIdentityAuthenticationProvider
+from kiota_http.httpx_request_adapter import HttpxRequestAdapter
+from mspp_management.service_client_base import ServiceClientBase
 
 async def main():
     # Create interactive browser credential
@@ -298,7 +304,7 @@ async def main():
     # List environments as an example
     environments = await client.environmentmanagement.environments.get()
     for env in environments.value:
-        print(f"{env.name} - {env.properties.display_name}")
+        print(f"{env.id} - {env.display_name}")
 
 asyncio.run(main())
 ```
@@ -314,27 +320,26 @@ Confidential client authentication uses a client secret or certificate and doesn
 
 #### [PowerShell](#tab/powershell-confidential)
 
+> [!NOTE]
+> This example requires the [Power Platform CLI](../developer/cli/introduction.md#install-microsoft-power-platform-cli). It uses the [pac auth token](../developer/cli/reference/auth.md#pac-auth-token) command to get an access token for the Power Platform API.
+
 ```powershell
 $tenantId = "YOUR_TENANT_ID"
 $clientId = "YOUR_CLIENT_ID"
 $clientSecret = "YOUR_CLIENT_SECRET"
 
-# Request a token using client credentials
-$body = @{
-    client_id     = $clientId
-    scope         = "https://api.powerplatform.com/.default"
-    client_secret = $clientSecret
-    grant_type    = "client_credentials"
-}
-$tokenResponse = Invoke-RestMethod -Method Post `
-    -Uri "https://login.microsoftonline.com/$tenantId/oauth2/v2.0/token" `
-    -ContentType "application/x-www-form-urlencoded" `
-    -Body $body
+# Create an authentication profile for the service principal by using its client secret
+pac auth create --applicationId $clientId --clientSecret $clientSecret --tenant $tenantId
+
+# Get an access token for the Power Platform API from the selected authentication profile.
+# The pattern extracts the token from the command output.
+$tokenOutput = pac auth token | Out-String
+$accessToken = [regex]::Match($tokenOutput, 'eyJ[\w-]+\.[\w-]+\.[\w-]+').Value
 
 # Call the List Environments endpoint as an example
-$headers = @{ Authorization = "Bearer $($tokenResponse.access_token)" }
+$headers = @{ Authorization = "Bearer $accessToken" }
 $environments = Invoke-RestMethod -Uri "https://api.powerplatform.com/environmentmanagement/environments?api-version=2024-10-01" -Headers $headers
-$environments.value | Format-Table name, properties.displayName
+$environments.value | Format-Table id, displayName
 ```
 
 #### [C# SDK](#tab/csharp-confidential)
@@ -354,7 +359,7 @@ var client = factory.CreateConfidential(
 var environments = await client.Environmentmanagement.Environments.GetAsync();
 foreach (var env in environments.Value)
 {
-    Console.WriteLine($"{env.Name} - {env.Properties.DisplayName}");
+    Console.WriteLine($"{env.Id} - {env.DisplayName}");
 }
 ```
 
@@ -363,9 +368,9 @@ foreach (var env in environments.Value)
 ```python
 import asyncio
 from azure.identity import ClientSecretCredential
-from kiota_authentication_azure import AzureIdentityAuthenticationProvider
-from kiota_http import HttpxRequestAdapter
-from mspp_management import ServiceClientBase
+from kiota_authentication_azure.azure_identity_authentication_provider import AzureIdentityAuthenticationProvider
+from kiota_http.httpx_request_adapter import HttpxRequestAdapter
+from mspp_management.service_client_base import ServiceClientBase
 
 async def main():
     # Create client secret credential
@@ -388,7 +393,7 @@ async def main():
     # List environments as an example
     environments = await client.environmentmanagement.environments.get()
     for env in environments.value:
-        print(f"{env.name} - {env.properties.display_name}")
+        print(f"{env.id} - {env.display_name}")
 
 asyncio.run(main())
 ```
