@@ -13,6 +13,7 @@ contributors:
   - lavanyapg
 search.audienceType: 
   - admin
+ms.subservice: admin
 ---
 
 # Buy Power Automate licenses

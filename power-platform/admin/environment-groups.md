@@ -3,7 +3,8 @@ title: Environment groups
 description: Learn how to organize your managed environments into groups and govern them in bulk.
 ms.component: pa-admin
 ms.topic: concept-article
-ms.date: 07/28/2025
+ms.date: 12/11/2026
+ai-usage: ai-generated
 author: mikferland-msft
 ms.author: miferlan
 ms.reviewer: ellenwehrle
@@ -32,9 +33,9 @@ Think of an environment group as a "folder" for your environments. Administrator
 
 ## Rules
 
-A key advantage of environment groups is their ability to enforce governance at scale through _rules_. Environment groups allow tenant administrators to define rules that automatically apply standardized settings or policies across all member environments. These rules span critical areas of environment management, such as security and sharing, AI feature enablement, data retention policies, and application lifecycle management (ALM).
+A key advantage of environment groups is their ability to enforce governance at scale through _rules_. Environment groups let administrators define rules that automatically apply standardized settings or policies across all member environments. These rules span critical areas of environment management, such as security and sharing, AI feature enablement, data retention policies, and application lifecycle management (ALM).
 
-When a rule is published at the environment group level, it's enforced across every environment within that group. This means the corresponding setting or policy becomes locked (read-only) within individual environments, ensuring that local system administrators can't modify or override these centrally defined rules. Any subsequent changes can only be made by a tenant administrator with appropriate edit rights at the environment group level.
+When a rule is published at the environment group level, it's enforced across every environment within that group. This means the corresponding setting or policy becomes locked (read-only) within individual environments, ensuring that local system administrators can't modify or override these centrally defined rules. From then on, only people or apps with write permissions on the environment group can change these rules. Power Platform administrators and Global administrators have these permissions, and you can delegate them to others through role assignments (preview) in Power Platform role-based access control (RBAC). Learn more in [Permissions to manage environment groups](#permissions-to-manage-environment-groups).
 
 Learn more about the rules available in [Rules for environment groups](environment-groups-rules.md).
 
@@ -65,11 +66,35 @@ Large organizations with many environments can group the environments by organiz
 
 In an ALM strategy, you might separate environments by lifecycle such as development, test, and production. Using environment groups, an admin can create a _Dev/Test Group_ with relaxed policies such as one that allows some preview features or unmanaged customizations for agility, and a _Production Group_ with stricter rules such as one that forces solution checker, blocks previews or unmanaged changes, or that has a longer backup retention for safety. This approach maintains high standards in production environments while giving development teams the flexibility they need to innovate. It helps strike a strong balance between governance and productivity.
 
+## Permissions to manage environment groups
+
+To create and manage environment groups and their rules, you need one of the following:
+
+- The Power Platform administrator or Global administrator role in Microsoft Entra ID. Learn more in [Use service admin roles to manage your tenant](use-service-admin-role-manage-tenant.md).
+- A role assignment (preview) in [Power Platform role-based access control (RBAC)](security/role-based-access-control.md) that grants the permissions in the following table.
+
+With RBAC, you can delegate management of an environment group to a user, group, or service principal without granting a tenant-wide admin role. The following table lists the RBAC permissions that each task requires.
+
+| Task | Required permissions |
+|------|----------------------|
+| Create an environment group | `EnvironmentManagement.Groups.Write` at the tenant scope |
+| Update an environment group, or configure and publish its rules | `EnvironmentManagement.Groups.Write` on the environment group |
+| Add an environment to a group, or remove an environment from a group | `EnvironmentManagement.Groups.Write` on the environment group and `EnvironmentManagement.Environments.Write` on the environment |
+
+The **Power Platform contributor** and **Power Platform owner** built-in roles include these permissions. The **Power Platform reader** and **Power Platform role-based access control administrator** roles don't.
+
+A role assignment at a broader scope also applies to narrower scopes. For example, a role assignment at the tenant scope grants permissions on every environment group and environment. A role assignment on an environment group grants permissions on that group and the environments in it.
+
+Because adding or removing an environment requires permissions on both resources, you can't add an environment that you don't manage to a group, and you can't add an environment to a group that you don't manage. For example, if your only role assignment is on one environment group, you can't add an environment from outside that group unless you also have a role assignment that covers that environment.
+
+> [!NOTE]
+> In the Power Platform admin center, role assignments at scopes lower than the tenant aren't supported yet. To use a role assignment on an environment group or an environment, call the [Environment Groups](/rest/api/power-platform/environmentmanagement/environment-groups) and [Rule Sets](/rest/api/power-platform/governance/rule-sets) operations in Power Platform API.
+
 ## Create an environment group
 
 Complete the following steps to create a new environment group in the Power Platform admin center.
 
-1. Sign in to the [Power Platform Admin center](https://admin.powerplatform.microsoft.com/) as a [Power Platform tenant administrator](use-service-admin-role-manage-tenant.md).
+1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com/) with an account that has [permissions to create environment groups](#permissions-to-manage-environment-groups).
 1. Select **Manage** in the navigation pane.
 1. In the **Manage** pane, select **Environment groups**.
 1. On the **Environment groups** page, select **New group**.
@@ -85,9 +110,9 @@ After a few moments, the new group appears in your Environment groups list. At t
 
 ## Configure the rules for your environment group
 
-After you create the environment group, Power Platform tenant administrators can immediately add managed environments or configure the group's rules. Both approaches work, but keep in mind that only published rules are enforced across environments. 
+After you create the environment group, you can immediately add managed environments or configure the group's rules. Both approaches work, but keep in mind that only published rules are enforced across environments. 
 
-1. Sign in to [Power Platform Admin center](https://admin.powerplatform.microsoft.com/) as a [Power Platform tenant administrator](use-service-admin-role-manage-tenant.md).
+1. Sign in to the [Power Platform admin center](https://admin.powerplatform.microsoft.com/) with an account that has [permissions to manage the environment group](#permissions-to-manage-environment-groups).
 1. Select **Manage** in the navigation pane.
 1. In the **Manage** pane, select **Environment groups**.
 1. On the **Environment groups** page, select the group you created.

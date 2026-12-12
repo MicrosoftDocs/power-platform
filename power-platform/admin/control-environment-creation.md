@@ -4,7 +4,7 @@ description: Control who can create and manage environments in the Power Platfor
 author: Mattp123
 ms.component: pa-admin
 ms.topic: how-to
-ms.date: 10/06/2026
+ms.date: 12/10/2026
 ms.subservice: admin
 ms.author: matp
 ms.reviewer: ellenwehrle
@@ -12,6 +12,7 @@ search.audienceType:
   - admin
 contributors:
   - marcelbf
+  - sidhartg
 ms.custom:
   - NewPPAC
   - sfi-ga-nochange
@@ -48,7 +49,8 @@ In the **Tenant settings** page, select one of these environment-type creation s
 ## Developer environments
 
 > [!IMPORTANT]
-> Unmanaged developer environments are deprecated. Learn more in [Deprecation of unmanaged developer environments and the Power Apps Developer Plan](../important-changes-coming.md#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan). Starting [!INCLUDE [unmanaged-developer-env-creation-phase-date](../includes/unmanaged-developer-env-creation-phase-date.md)], users can't create new unmanaged developer environments, regardless of the **Environment assignments: Developer** setting. The developer environment type continues to exist, but only as a managed developer environment, and each user can create only one managed developer environment. Existing managed developer environments aren't changed. Starting [!INCLUDE [unmanaged-developer-env-creation-phase-date](../includes/unmanaged-developer-env-creation-phase-date.md)], this setting controls who can create managed developer environments.
+> - Unmanaged developer environments are deprecated. Learn more in [Deprecation of unmanaged developer environments and the Power Apps Developer Plan](../important-changes-coming.md#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan). Starting [!INCLUDE [unmanaged-developer-env-creation-phase-date](../includes/unmanaged-developer-env-creation-phase-date.md)], users can't create new unmanaged developer environments, regardless of the **Environment assignments: Developer** setting. The developer environment type continues to exist, but only as a managed developer environment, and each user can create only one managed developer environment. Existing managed developer environments aren't changed. Starting [!INCLUDE [unmanaged-developer-env-creation-phase-date](../includes/unmanaged-developer-env-creation-phase-date.md)], this setting controls who can create managed developer environments.
+> - Manual creation of developer environments from the Power Platform Admin Center is no longer available. Managed developer environments can be created via API or by enabling environment routing in your tenant.
 
 Developer environments are special environments intended only for use by the owner. You can restrict users from creating developer type environments from Power Platform admin center.
 To restrict users from creating developer type environments, admins can use following PowerShell command:

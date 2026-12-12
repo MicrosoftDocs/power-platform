@@ -8,6 +8,7 @@ ms.contributor: miferlan
 ms.author: somukhe
 ms.reviewer: ellenwehrle
 ai-usage: ai-assisted
+ms.subservice: admin
 ---
 
 # Compare data export inventory to the Power Platform inventory API

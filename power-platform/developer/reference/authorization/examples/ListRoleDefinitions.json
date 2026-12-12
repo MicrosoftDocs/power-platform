@@ -1,0 +1,42 @@
+{
+  "parameters": {
+    "api-version": "2024-10-01"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "@odata.context": "https://api.powerplatform.com/authorization/tenants/11111111-1111-4111-8111-111111111111/$metadata#roleDefinitions",
+        "value": [
+          {
+            "roleDefinitionId": "c886ad2e-27f7-4874-8381-5849b8d8a090",
+            "roleDefinitionName": "Power Platform Reader",
+            "description": "Grants read-only access to view all Power Platform resources including role definitions and role assignments.",
+            "roleType": "ManagementRole",
+            "assignableScopes": [
+              "/tenants/{0}"
+            ],
+            "restrictedScopes": [],
+            "permissions": [
+              "*.Read"
+            ],
+            "permissionsExceptions": []
+          },
+          {
+            "roleDefinitionId": "78041c52-a8e6-4517-8455-0c3859881ca8",
+            "roleDefinitionName": "Agent Metadata Reader",
+            "description": "Grants read-only access to agent metadata, but not agent definitions, content, or YAML export. Tenant assignments cover all environments and bots; environment assignments cover all bots and agent lists in that environment; bot assignments cover that bot only and do not authorize environment-level agent lists. Does not grant permission to list environments or modify agents.",
+            "roleType": "ResourceRole",
+            "assignableScopes": [
+              "/tenants/{0}"
+            ],
+            "restrictedScopes": [],
+            "permissions": [
+              "CopilotStudio.Agents.Metadata.Read"
+            ],
+            "permissionsExceptions": []
+          }
+        ]
+      }
+    }
+  }
+}

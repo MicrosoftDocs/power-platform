@@ -1,0 +1,21 @@
+{
+  "parameters": {
+    "api-version": "2024-10-01",
+    "policyId": "55555555-5555-4555-8555-555555555555",
+    "environmentId": "44444444-4444-4444-8444-444444444444",
+    "body": {
+      "assignmentOverrides": []
+    }
+  },
+  "responses": {
+    "201": {
+      "body": {
+        "policyId": "55555555-5555-4555-8555-555555555555",
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "resourceId": "44444444-4444-4444-8444-444444444444",
+        "resourceType": "Environment",
+        "assignmentOverrides": []
+      }
+    }
+  }
+}

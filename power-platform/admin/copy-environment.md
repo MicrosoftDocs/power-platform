@@ -8,13 +8,12 @@ ms.author: cgarty
 contributors:
 - matapg007
 - ellenwehrle
-- syalandur24
 ms.contributors:
 - matgputa
 - ellenwehrle
-- syalandur
 ms.reviewer: ellenwehrle
 ms.custom: sfi-image-nochange
+ms.subservice: admin
 ---
 # Copy an environment
 

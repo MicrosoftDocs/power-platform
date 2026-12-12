@@ -1,0 +1,26 @@
+{
+  "parameters": {
+    "api-version": "2024-10-01",
+    "environmentGroupId": "33333333-3333-4333-8333-333333333333",
+    "roleAssignmentId": "66666666-6666-4666-8666-666666666666"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "@odata.context": "https://api.powerplatform.com/authorization/tenants/11111111-1111-4111-8111-111111111111/environmentGroups/33333333-3333-4333-8333-333333333333/$metadata#roleAssignments/$entity",
+        "roleAssignmentId": "66666666-6666-4666-8666-666666666666",
+        "scope": "/tenants/11111111-1111-4111-8111-111111111111/environmentgroups/33333333-3333-4333-8333-333333333333",
+        "principalType": "User",
+        "principalObjectId": "22222222-2222-4222-8222-222222222222",
+        "roleDefinitionId": "c886ad2e-27f7-4874-8381-5849b8d8a090",
+        "createdByPrincipalType": "User",
+        "createdByPrincipalObjectId": "22222222-2222-4222-8222-222222222222",
+        "createdOn": "2026-12-01T12:00:00Z",
+        "expiresOn": null,
+        "source": "Direct",
+        "entraRoleName": null,
+        "dataverseRoleName": null
+      }
+    }
+  }
+}

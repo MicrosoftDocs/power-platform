@@ -9,6 +9,7 @@ ms.topic: concept-article
 contributors:
     - Grayson-Bishop
 ai-usage: ai-assisted
+ms.subservice: admin
 ---
 
 # Understand agent counts across admin surfaces

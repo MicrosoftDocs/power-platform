@@ -91,7 +91,7 @@
           "MetricsExport"
         ],
         "summary": "Export completed daily resource metrics (preview)",
-        "description": "Returns one OTLP JSON ExportMetricsServiceRequest page for 1 to 10 resources of one resource type and subtype in an environment. Each page contains at most 2,000 data points and 4 MiB of uncompressed JSON. To get the next page, repeat the same method, route, API version, and body with the x-ms-continuation response value in the x-ms-continuation request header. The last page has no continuation header. Only elapsed UTC days are eligible. The effective end date is capped at today's UTC midnight; a range with no eligible days returns an empty resourceMetrics array. Missing source data is omitted, not synthesized. Requires a user token with the PowerApps.Apps.Read delegated permission, a Global, Power Platform, Dynamics 365, AI, or Teams administrator role, and tenant preview admission. Application-only tokens and environment RBAC assignments alone don't grant access.",
+        "description": "Returns one OTLP JSON ExportMetricsServiceRequest page for 1 to 10 resources of one resource type and subtype in an environment. Each page contains at most 2,000 data points and 4 MiB of uncompressed JSON. To get the next page, repeat the same method, route, API version, and body with the x-ms-continuation response value in the x-ms-continuation request header. The last page has no continuation header. Only elapsed UTC days are eligible. The effective end date is capped at today's UTC midnight; a range with no eligible days returns an empty resourceMetrics array. Missing source data is omitted, not synthesized. Requires a user token with delegated permission to read apps, a Global, Power Platform, Dynamics 365, AI, or Teams administrator role, and tenant preview admission. Application-only tokens and environment RBAC assignments alone don't grant access.",
         "operationId": "ExportMetrics",
         "consumes": [
           "application/json"
@@ -113,7 +113,7 @@
           {
             "in": "path",
             "name": "resourceType",
-            "description": "The resource type, matched without regard to case. Supported pairs are PowerApp with CanvasApp, CodeApp, or ModelApp (also accepted as ModelDrivenApp); PowerAutomate with CloudFlow or DesktopFlow; CopilotStudio with Agent; and MicrosoftApp with App.",
+            "description": "The resource type, matched without regard to case. Supported pairs are PowerApp with CanvasApp, CodeApp, or ModelApp (also accepted as ModelDrivenApp); the flow resource type with CloudFlow or DesktopFlow; CopilotStudio with Agent; and MicrosoftApp with App.",
             "required": true,
             "type": "string"
           },

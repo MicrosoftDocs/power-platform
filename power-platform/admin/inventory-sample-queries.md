@@ -7,6 +7,7 @@ ms.reviewer: ellenwehrle
 ms.date: 11/06/2026
 ms.topic: concept-article
 ai-usage: ai-assisted
+ms.subservice: admin
 ---
 
 # Power Platform inventory sample queries
