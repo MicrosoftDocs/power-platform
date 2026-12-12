@@ -684,6 +684,63 @@
         "x-AccessControl.Permission": "EnvironmentManagement.Failover.Write"
       }
     },
+    "/environmentmanagement/environments/{environmentId}/enable": {
+      "post": {
+        "tags": [
+          "EnvironmentState"
+        ],
+        "summary": "Enables the specified environment.",
+        "operationId": "EnableEnvironment",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "environmentId",
+            "description": "The ID of the environment.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "api-version",
+            "description": "The API version.",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted"
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ValidationResponse"
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict",
+            "schema": {
+              "$ref": "#/definitions/ValidationResponse"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-AccessControl.Scope": "/tenants/{tenantId}/environments/{environmentId}",
+        "x-AccessControl.Permission": "EnvironmentManagement.State.Write"
+      }
+    },
     "/environmentmanagement/environments/{environmentId}/enableDisasterRecovery": {
       "post": {
         "tags": [
@@ -4011,7 +4068,7 @@
       "additionalProperties": false
     },
     "CreateEnvironmentRequest": {
-      "description": "Request model for provisioning a new environment.",
+      "description": "Request model for provisioning a new environment. When an application token provisions a Developer environment, UsedBy.UserId is required; PPEM supplies the User type and route tenant.",
       "required": [
         "displayName",
         "environmentSku"
@@ -4039,7 +4096,7 @@
           "type": "string"
         },
         "databaseType": {
-          "description": "The type of database to create (e.g., CommonDataService). CommonDataService requires either location or macroRegion, linkedEnvironmentMetadata.baseLanguageCode, and linkedEnvironmentMetadata.currency.code.",
+          "description": "The type of database to create (e.g., CommonDataService).",
           "type": "string"
         },
         "usedBy": {

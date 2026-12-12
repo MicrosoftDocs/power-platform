@@ -117,6 +117,292 @@
           }
         }
       }
+    },
+    "/powerapps/environments/{environmentId}/apps/{app}/getAppQuarantineState": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Get app quarantine state as administrator.",
+        "description": "Returns whether an app is quarantined. Users can't launch a quarantined app.",
+        "operationId": "Get-AdminAppQuarantineState",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "environmentId",
+            "description": "Name field of the environment.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Environment name"
+          },
+          {
+            "in": "path",
+            "name": "app",
+            "description": "Name field of the PowerApp, which is the app ID.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "PowerApp name"
+          },
+          {
+            "in": "query",
+            "name": "api-version",
+            "description": "The API version.",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PowerAppQuarantineStateResponse"
+            }
+          },
+          "default": {
+            "description": "Operation Failed."
+          }
+        }
+      }
+    },
+    "/powerapps/environments/{environmentId}/apps/{app}/modifyAppOwner": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Change the owner of an app as administrator.",
+        "description": "Transfers ownership of an app to another user, for example when the current owner leaves the organization. Choose the role the previous owner keeps.",
+        "operationId": "Set-AdminAppOwner",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "environmentId",
+            "description": "Name field of the environment.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Environment name"
+          },
+          {
+            "in": "path",
+            "name": "app",
+            "description": "Name field of the PowerApp, which is the app ID.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "PowerApp name"
+          },
+          {
+            "in": "query",
+            "name": "api-version",
+            "description": "The API version.",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The new owner and the role for the previous owner.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PowerAppModifyOwnerRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PowerApp"
+            }
+          },
+          "default": {
+            "description": "Operation Failed."
+          }
+        }
+      }
+    },
+    "/powerapps/environments/{environmentId}/apps/{app}/modifyPermissions": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Share or unshare an app as administrator.",
+        "description": "Grants, changes, or removes access to an app. Add or update permissions in the put array, and remove permissions by ID in the delete array. To change the app owner, use Set-AdminAppOwner.",
+        "operationId": "Update-AdminAppPermissions",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "environmentId",
+            "description": "Name field of the environment.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Environment name"
+          },
+          {
+            "in": "path",
+            "name": "app",
+            "description": "Name field of the PowerApp, which is the app ID.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "PowerApp name"
+          },
+          {
+            "in": "query",
+            "name": "api-version",
+            "description": "The API version.",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The permissions to add, update, or remove.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PowerAppModifyPermissionsRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PowerAppModifyPermissionsResponse"
+            }
+          },
+          "default": {
+            "description": "Operation Failed."
+          }
+        }
+      }
+    },
+    "/powerapps/environments/{environmentId}/apps/{app}/permissions": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Get app permissions as administrator.",
+        "description": "Returns the users, groups, and tenants that have access to an app, with their roles.",
+        "operationId": "Get-AdminAppPermissions",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "environmentId",
+            "description": "Name field of the environment.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Environment name"
+          },
+          {
+            "in": "path",
+            "name": "app",
+            "description": "Name field of the PowerApp, which is the app ID.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "PowerApp name"
+          },
+          {
+            "in": "query",
+            "name": "api-version",
+            "description": "The API version.",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PowerAppPermissionList"
+            }
+          },
+          "default": {
+            "description": "Operation Failed."
+          }
+        }
+      }
+    },
+    "/powerapps/environments/{environmentId}/apps/{app}/setAppQuarantineState": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Quarantine or unquarantine an app as administrator.",
+        "description": "Sets the quarantine state of an app. Users can't launch a quarantined app until an administrator unquarantines it.",
+        "operationId": "Set-AdminAppQuarantineState",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "environmentId",
+            "description": "Name field of the environment.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Environment name"
+          },
+          {
+            "in": "path",
+            "name": "app",
+            "description": "Name field of the PowerApp, which is the app ID.",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "PowerApp name"
+          },
+          {
+            "in": "query",
+            "name": "api-version",
+            "description": "The API version.",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The quarantine state to set.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PowerAppQuarantineStateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PowerAppQuarantineStateResponse"
+            }
+          },
+          "default": {
+            "description": "Operation Failed."
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -565,6 +851,217 @@
           "description": "String indicating the ID of the shared connection",
           "type": "string",
           "x-ms-summary": "Shared Connection ID"
+        }
+      }
+    },
+    "PowerAppPermissionList": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "description": "The permissions on the app.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PowerAppPermission"
+          }
+        }
+      }
+    },
+    "PowerAppPermission": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The full resource ID of the permission.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The permission ID. Use it to remove the permission with Update-AdminAppPermissions.",
+          "type": "string"
+        },
+        "type": {
+          "description": "The resource type of the permission.",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/definitions/PowerAppPermissionProperties"
+        }
+      }
+    },
+    "PowerAppPermissionProperties": {
+      "type": "object",
+      "properties": {
+        "roleName": {
+          "description": "The role granted to the principal.",
+          "enum": [
+            "NotSpecified",
+            "CanView",
+            "CanViewWithComponentImport",
+            "CanViewWithShare",
+            "CanViewDocument",
+            "CanEdit",
+            "Owner"
+          ],
+          "type": "string"
+        },
+        "principal": {
+          "$ref": "#/definitions/PowerAppPrincipal"
+        },
+        "scope": {
+          "description": "The resource path of the app that the permission applies to.",
+          "type": "string"
+        },
+        "notifyShareTargetOption": {
+          "description": "Whether to email the principal when the app is shared with them.",
+          "enum": [
+            "NotSpecified",
+            "Notify",
+            "DoNotNotify"
+          ],
+          "type": "string"
+        },
+        "inviteGuestToTenant": {
+          "description": "Whether to invite the principal to the tenant as a guest.",
+          "type": "boolean"
+        },
+        "createdOn": {
+          "format": "date-time",
+          "description": "When the permission was granted.",
+          "type": "string"
+        },
+        "createdBy": {
+          "description": "The object ID of the user who granted the permission.",
+          "type": "string"
+        }
+      }
+    },
+    "PowerAppPrincipal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The Microsoft Entra object ID of the principal. For a tenant principal, the tenant ID.",
+          "type": "string"
+        },
+        "type": {
+          "description": "The principal type, such as User, Group, or Tenant.",
+          "type": "string"
+        },
+        "displayName": {
+          "description": "The display name of the principal.",
+          "type": "string"
+        },
+        "email": {
+          "description": "The email address of the principal.",
+          "type": "string"
+        },
+        "userType": {
+          "description": "The user type of the principal.",
+          "type": "string"
+        },
+        "tenantId": {
+          "description": "The tenant ID of the principal.",
+          "type": "string"
+        },
+        "preferredLanguage": {
+          "description": "The preferred language of the principal.",
+          "type": "string"
+        }
+      }
+    },
+    "PowerAppPermissionReference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The ID of the permission to remove, from Get-AdminAppPermissions.",
+          "type": "string"
+        }
+      }
+    },
+    "PowerAppModifyPermissionsRequest": {
+      "type": "object",
+      "properties": {
+        "put": {
+          "description": "The permissions to add or update. Set properties.principal (id and type) and properties.roleName.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PowerAppPermission"
+          }
+        },
+        "delete": {
+          "description": "The permissions to remove.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PowerAppPermissionReference"
+          }
+        }
+      }
+    },
+    "PowerAppModifyPermissionsResponse": {
+      "type": "object",
+      "properties": {
+        "put": {
+          "description": "The permissions that were added or updated.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PowerAppPermission"
+          }
+        },
+        "delete": {
+          "description": "The permissions that were removed.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PowerAppPermission"
+          }
+        }
+      }
+    },
+    "PowerAppQuarantineStateRequest": {
+      "required": [
+        "quarantineStatus"
+      ],
+      "type": "object",
+      "properties": {
+        "quarantineStatus": {
+          "description": "The quarantine state to set.",
+          "enum": [
+            "Quarantined",
+            "Unquarantined"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "PowerAppQuarantineStateResponse": {
+      "type": "object",
+      "properties": {
+        "quarantineStatus": {
+          "description": "The quarantine state of the app.",
+          "enum": [
+            "NotSpecified",
+            "Quarantined",
+            "Unquarantined"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "PowerAppModifyOwnerRequest": {
+      "required": [
+        "newAppOwner"
+      ],
+      "type": "object",
+      "properties": {
+        "newAppOwner": {
+          "description": "The Microsoft Entra object ID of the new owner.",
+          "type": "string"
+        },
+        "roleForOldAppOwner": {
+          "description": "The role the previous owner keeps on the app.",
+          "enum": [
+            "NoPermission",
+            "CanView",
+            "CanViewWithShare",
+            "CanEdit"
+          ],
+          "type": "string"
         }
       }
     }

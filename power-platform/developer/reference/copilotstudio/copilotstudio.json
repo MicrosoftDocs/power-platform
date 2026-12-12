@@ -733,7 +733,7 @@
           "Licensing Reports"
         ],
         "summary": "Generate Licensing Report.",
-        "description": "Starts generating a Copilot Studio licensing report for your tenant over the requested date range. Generation runs asynchronously; poll the URL in the Location header for status. Requires the Global, Dynamics 365, or Power Platform administrator role.",
+        "description": "Starts generating a Copilot Studio licensing report for your tenant over the requested date range in CSV or JSON format. Defaults to CSV when format is omitted or null. Generation runs asynchronously; poll the URL in the Location header for status. Requires the Global, Dynamics 365, or Power Platform administrator role.",
         "operationId": "GenerateLicensingReport",
         "consumes": [
           "application/json"
@@ -783,7 +783,7 @@
             }
           },
           "400": {
-            "description": "Bad request. The request body or a date is missing or invalid, or the end date is before the start date."
+            "description": "Bad request. The request body or a date is missing or invalid, the end date is before the start date, or format isn't csv or json."
           },
           "401": {
             "description": "Unauthorized. A valid access token is required."
@@ -803,10 +803,11 @@
           "Licensing Reports"
         ],
         "summary": "Download Licensing Report File.",
-        "description": "Downloads a generated licensing report as a gzip-compressed CSV file. Use the file name returned by a report operation with a Succeeded status.",
+        "description": "Downloads a generated licensing report in the requested CSV or JSON format with gzip content encoding. JSON reports contain an array of report records. Use the file name returned by a report operation with a Succeeded status.",
         "operationId": "DownloadLicensingReportFile",
         "produces": [
-          "application/gzip"
+          "text/csv",
+          "application/json"
         ],
         "parameters": [
           {
@@ -838,14 +839,18 @@
         ],
         "responses": {
           "200": {
-            "description": "The report file as a gzip-compressed CSV.",
+            "description": "The CSV or JSON report file with gzip content encoding.",
             "schema": {
               "format": "binary",
               "type": "string"
             },
             "headers": {
               "Content-Disposition": {
-                "description": "Attachment with the report file name.",
+                "description": "Attachment with the decompressed report file name, without the .gz suffix.",
+                "type": "string"
+              },
+              "Content-Encoding": {
+                "description": "The gzip encoding applied to the report content.",
                 "type": "string"
               }
             }
@@ -1073,12 +1078,12 @@
       ],
       "type": "string"
     },
-    "CopilotStudioLicensingReportGranularity": {
-      "description": "The granularity of a licensing report. Daily returns one row per day in the date range, and Summary returns a single summarized row for the whole range.",
-      "default": "Daily",
+    "CopilotStudioLicensingReportFormat": {
+      "description": "The output format of a licensing report. Accepts csv or json, case-insensitively. CSV is the default when omitted or null. JSON reports contain an array of report records.",
+      "default": "csv",
       "enum": [
-        "Daily",
-        "Summary"
+        "csv",
+        "json"
       ],
       "type": "string"
     },
@@ -1426,6 +1431,15 @@
         }
       }
     },
+    "CopilotStudioLicensingReportGranularity": {
+      "description": "The granularity of a licensing report. Daily returns one row per day in the date range, and Summary returns a single summarized row for the whole range.",
+      "default": "Daily",
+      "enum": [
+        "Daily",
+        "Summary"
+      ],
+      "type": "string"
+    },
     "CopilotStudioLicensingReportName": {
       "description": "The name of a Copilot Studio licensing report. BillingDetailsPerEnvironment reports billing details for each environment, and FeatureDetailsPerResource reports feature usage details for each resource.",
       "enum": [
@@ -1477,6 +1491,9 @@
           "description": "The inclusive UTC end date of the report range. Must be on or after the start date.",
           "type": "string",
           "example": "2026-09-30"
+        },
+        "format": {
+          "$ref": "#/definitions/CopilotStudioLicensingReportFormat"
         },
         "granularity": {
           "$ref": "#/definitions/CopilotStudioLicensingReportGranularity"
