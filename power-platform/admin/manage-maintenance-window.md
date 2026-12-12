@@ -9,6 +9,7 @@ ms.topic: how-to
 ms.date: 08/31/2026
 search.audienceType: 
   - admin
+ms.subservice: admin
 ---
 # Manage your maintenance window
 

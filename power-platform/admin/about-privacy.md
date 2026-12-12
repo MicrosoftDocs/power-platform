@@ -9,7 +9,6 @@ contributors:
   - mayadumesh
   - NHelgren
 ms.custom: "admin-security"
-ms.service: power-platform
 ms.component: pa-admin
 ms.topic: concept-article
 ms.date: 02/28/2022

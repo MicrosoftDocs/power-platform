@@ -9,7 +9,6 @@ contributors:
   - paulliew
   - denise-msft
 ms.custom: "admin-security"
-ms.service: power-platform
 ms.component: pa-admin
 ms.topic: overview
 ms.date: 01/21/2025

@@ -16,7 +16,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "Create a rule-based policy.",
-        "description": "Creates a rule-based policy with rule sets and metadata.",
+        "description": "Creates a rule-based policy with rule sets and metadata.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Write` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "CreateRuleBasedPolicy",
         "consumes": [
           "application/json"
@@ -43,6 +43,12 @@
           }
         ],
         "responses": {
+          "201": {
+            "description": "The created policy.",
+            "schema": {
+              "$ref": "#/definitions/Policy"
+            }
+          },
           "200": {
             "description": "The details of the policy.",
             "schema": {
@@ -61,6 +67,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Create a rule-based policy": {
+            "$ref": "./examples/CreateRuleBasedPolicy.json"
+          }
         }
       },
       "get": {
@@ -68,7 +79,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "List rule-based policies.",
-        "description": "Lists rule-based policies available in the tenant.",
+        "description": "Lists rule-based policies available in the tenant.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "ListRuleBasedPolicies",
         "produces": [
           "application/json"
@@ -102,6 +113,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List rule-based policies": {
+            "$ref": "./examples/ListRuleBasedPolicies.json"
+          }
         }
       }
     },
@@ -111,7 +127,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "Get a rule-based policy by ID.",
-        "description": "Gets policy details by ID including rule sets and metadata.",
+        "description": "Gets policy details by ID including rule sets and metadata.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "GetRuleBasedPolicyByID",
         "produces": [
           "application/json"
@@ -152,6 +168,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Get a rule-based policy": {
+            "$ref": "./examples/GetRuleBasedPolicyByID.json"
+          }
         }
       },
       "put": {
@@ -159,7 +180,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "Update a rule-based policy by ID.",
-        "description": "Updates a policy by ID including rule sets and metadata.",
+        "description": "Updates a policy by ID including rule sets and metadata.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Write` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "UpdateRuleBasedPolicyByID",
         "consumes": [
           "application/json"
@@ -196,7 +217,7 @@
           "200": {
             "description": "The details of the policy.",
             "schema": {
-              "$ref": "#/definitions/RuleAssignment"
+              "$ref": "#/definitions/Policy"
             }
           },
           "400": {
@@ -211,6 +232,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Update a rule-based policy": {
+            "$ref": "./examples/UpdateRuleBasedPolicyByID.json"
+          }
         }
       },
       "patch": {
@@ -218,7 +244,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "Patch a rule-based policy.",
-        "description": "Allows adding one or more rule sets to an existing policy or updating its rule sets.",
+        "description": "Allows adding one or more rule sets to an existing policy or updating its rule sets.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Write` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "PatchRuleBasedPolicy",
         "consumes": [
           "application/json"
@@ -270,6 +296,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Patch a rule-based policy": {
+            "$ref": "./examples/PatchRuleBasedPolicy.json"
+          }
         }
       }
     },
@@ -279,7 +310,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "List rule-based policy assignments for a specific policy.",
-        "description": "Lists rule assignments for a policy with rule set details.",
+        "description": "Lists rule assignments for a policy with rule set details.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "ListRuleAssignmentsByPolicyId",
         "produces": [
           "application/json"
@@ -327,6 +358,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List assignments for a policy": {
+            "$ref": "./examples/ListRuleAssignmentsByPolicyId.json"
+          }
         }
       }
     },
@@ -336,7 +372,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "Create an environment group rule-based assignment.",
-        "description": "Creates a rule-based policy assignment for an environment group.",
+        "description": "Creates a rule-based policy assignment for an environment group.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Write` **and** `EnvironmentManagement.Groups.Read` **and** `EnvironmentManagement.Groups.Write` | `/tenants/{tenantId}/environmentGroups/{groupId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "CreateEnviornmentGroupRuleBasedAssignment",
         "consumes": [
           "application/json"
@@ -401,6 +437,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Assign a policy to an environment group": {
+            "$ref": "./examples/CreateEnviornmentGroupRuleBasedAssignment.json"
+          }
         }
       }
     },
@@ -410,7 +451,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "Create an environment rule-based assignment.",
-        "description": "Creates a rule-based policy assignment for an environment.",
+        "description": "Creates a rule-based policy assignment for an environment.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Write` **and** `EnvironmentManagement.Environments.Read` **and** `EnvironmentManagement.Environments.Write` | `/tenants/{tenantId}/environments/{environmentId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "CreateEnvironmentRuleBasedAssignment",
         "consumes": [
           "application/json"
@@ -475,6 +516,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Assign a policy to an environment": {
+            "$ref": "./examples/CreateEnvironmentRuleBasedAssignment.json"
+          }
         }
       }
     },
@@ -484,7 +530,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "Removes a rule set from an existing policy.",
-        "description": "Removes a rule set from an existing policy.",
+        "description": "Removes a rule set from an existing policy.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Write` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "RemoveRuleFromRuleBasedPolicy",
         "consumes": [
           "application/json"
@@ -536,6 +582,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Remove a rule from a rule-based policy": {
+            "$ref": "./examples/RemoveRuleFromRuleBasedPolicy.json"
+          }
         }
       }
     },
@@ -545,7 +596,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "List rule-based policy assignments.",
-        "description": "Lists rule assignments for a tenant with rule set details.",
+        "description": "Lists rule assignments for a tenant with rule set details.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "ListRuleAssignments",
         "produces": [
           "application/json"
@@ -586,6 +637,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List rule-based policy assignments": {
+            "$ref": "./examples/ListRuleAssignments.json"
+          }
         }
       }
     },
@@ -595,7 +651,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "List rule-based policy assignments for a specific environment group.",
-        "description": "Lists rule assignments for an environment group.",
+        "description": "Lists rule assignments for an environment group.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `EnvironmentManagement.Groups.Read` | `/tenants/{tenantId}/environmentGroups/{environmentGroupId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "ListRuleAssignmentsByEnvironmentGroupId",
         "produces": [
           "application/json"
@@ -643,6 +699,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List assignments for an environment group": {
+            "$ref": "./examples/ListRuleAssignmentsByEnvironmentGroupId.json"
+          }
         }
       }
     },
@@ -652,7 +713,7 @@
           "RuleBasedPolicies"
         ],
         "summary": "List rule-based policy assignments for a specific environment.",
-        "description": "Lists rule assignments for a specific environment.",
+        "description": "Lists rule assignments for a specific environment.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `EnvironmentManagement.Environments.Read` | `/tenants/{tenantId}/environments/{environmentId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "ListRuleAssignmentsByEnvironmentId",
         "produces": [
           "application/json"
@@ -661,7 +722,7 @@
           {
             "in": "path",
             "name": "environmentId",
-            "description": "The unique identifier of the environment group.",
+            "description": "The unique identifier of the environment.",
             "required": true,
             "type": "string"
           },
@@ -700,6 +761,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List assignments for an environment": {
+            "$ref": "./examples/ListRuleAssignmentsByEnvironmentId.json"
+          }
         }
       }
     },
@@ -709,7 +775,7 @@
           "RuleSets"
         ],
         "summary": "Get Rule Set for Environment Group.",
-        "description": "Returns the Rule Set for the given environment group.",
+        "description": "Returns the Rule Set for the given environment group.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `EnvironmentManagement.Groups.Read` | `/tenants/{tenantId}/environmentGroups/{groupId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "GetRuleSet",
         "produces": [
           "application/json"
@@ -766,6 +832,11 @@
               "$ref": "#/definitions/MgGovErrorResponse"
             }
           }
+        },
+        "x-ms-examples": {
+          "Get an environment group rule set": {
+            "$ref": "./examples/GetRuleSet.json"
+          }
         }
       },
       "post": {
@@ -773,7 +844,7 @@
           "RuleSets"
         ],
         "summary": "Create Rule Set.",
-        "description": "Creates the Rule Set for the environment group.",
+        "description": "Creates the Rule Set for the environment group.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Write` **and** `EnvironmentManagement.Groups.Read` **and** `EnvironmentManagement.Groups.Write` | `/tenants/{tenantId}/environmentGroups/{groupId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "CreateRuleSet",
         "consumes": [
           "application/json"
@@ -841,6 +912,11 @@
               "$ref": "#/definitions/MgGovErrorResponse"
             }
           }
+        },
+        "x-ms-examples": {
+          "Create an environment group rule set": {
+            "$ref": "./examples/CreateRuleSet.json"
+          }
         }
       }
     },
@@ -850,7 +926,7 @@
           "RuleSets"
         ],
         "summary": "List Rule Sets for Tenant.",
-        "description": "Returns all the Rule Sets under the given tenant with OData pagination support.",
+        "description": "Returns all the Rule Sets under the given tenant with OData pagination support.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers.",
         "operationId": "GetRuleSetListForTenant",
         "produces": [
           "application/json"
@@ -926,6 +1002,11 @@
               "$ref": "#/definitions/MgGovErrorResponse"
             }
           }
+        },
+        "x-ms-examples": {
+          "List tenant rule sets": {
+            "$ref": "./examples/GetRuleSetListForTenant.json"
+          }
         }
       }
     },
@@ -935,7 +1016,7 @@
           "RuleSets"
         ],
         "summary": "Update Rule Set.",
-        "description": "Updates the Rule Set.",
+        "description": "Updates the Rule Set.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Write` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers. This operation requires tenant-scoped access; an environment-group-only RBAC grant is insufficient.",
         "operationId": "UpdateRuleSet",
         "consumes": [
           "application/json"
@@ -1000,6 +1081,11 @@
               "$ref": "#/definitions/MgGovErrorResponse"
             }
           }
+        },
+        "x-ms-examples": {
+          "Update an environment group rule set": {
+            "$ref": "./examples/UpdateRuleSet.json"
+          }
         }
       },
       "delete": {
@@ -1007,7 +1093,7 @@
           "RuleSets"
         ],
         "summary": "Delete Rule Set.",
-        "description": "Deletes the Rule Set. Only tenant admins can delete.",
+        "description": "Deletes the Rule Set. Only tenant admins can delete.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | `Governance.RuleBasedPolicies.Read` **and** `Governance.RuleBasedPolicies.Delete` | `/tenants/{tenantId}` |\r\n| Microsoft Entra role alternative | Global Administrator, Power Platform Administrator, or Dynamics 365 Administrator. | Tenant. |\r\n\r\nAll listed Power Platform RBAC permissions are required at the specified scope where RBAC access is enabled. The supported Microsoft Entra administrator roles provide an alternative for delegated callers. This operation requires tenant-scoped access; an environment-group-only RBAC grant is insufficient.",
         "operationId": "DeleteRuleSet",
         "produces": [
           "application/json"
@@ -1058,6 +1144,11 @@
               "$ref": "#/definitions/MgGovErrorResponse"
             }
           }
+        },
+        "x-ms-examples": {
+          "Delete a rule set": {
+            "$ref": "./examples/DeleteRuleSet.json"
+          }
         }
       }
     },
@@ -1067,6 +1158,7 @@
           "CrossTenantConnectionReports"
         ],
         "summary": "List cross-tenant connection reports for a tenant.",
+        "description": "Lists the cross-tenant connection reports available for the tenant.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | Not supported for this operation; a supported Microsoft Entra administrator role is required. | Not applicable. |\r\n| Microsoft Entra role | Global Administrator or Power Platform Administrator. | Tenant. |\r\n\r\nA Power Platform RBAC assignment alone does not grant access to this report operation. Application-only access is not supported.",
         "operationId": "ListCrossTenantConnectionReports",
         "produces": [
           "application/json"
@@ -1097,6 +1189,11 @@
           "403": {
             "description": "Forbidden."
           }
+        },
+        "x-ms-examples": {
+          "List cross-tenant connection reports": {
+            "$ref": "./examples/ListCrossTenantConnectionReports.json"
+          }
         }
       },
       "post": {
@@ -1104,6 +1201,7 @@
           "CrossTenantConnectionReports"
         ],
         "summary": "Generate or fetch a cross-tenant connection report.",
+        "description": "Generates a cross-tenant connection report for the current reporting window, or returns an existing report for that window.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | Not supported for this operation; a supported Microsoft Entra administrator role is required. | Not applicable. |\r\n| Microsoft Entra role | Global Administrator or Power Platform Administrator. | Tenant. |\r\n\r\nA Power Platform RBAC assignment alone does not grant access to this report operation. Application-only access is not supported.",
         "operationId": "CreateCrossTenantConnectionReport",
         "produces": [
           "application/json"
@@ -1141,7 +1239,18 @@
             "description": "Accepted.",
             "schema": {
               "$ref": "#/definitions/CrossTenantConnectionReport"
+            },
+            "headers": {
+              "Location": {
+                "description": "The report ID to use when retrieving the generated report.",
+                "type": "string"
+              }
             }
+          }
+        },
+        "x-ms-examples": {
+          "Generate a cross-tenant connection report": {
+            "$ref": "./examples/CreateCrossTenantConnectionReport.json"
           }
         }
       }
@@ -1152,6 +1261,7 @@
           "CrossTenantConnectionReports"
         ],
         "summary": "Get a cross-tenant connection report by report ID for a tenant.",
+        "description": "Retrieves a cross-tenant connection report and its current generation status.\n\n## Permissions\r\n\r\nDelegated permissions are consented scopes in an application's access token. Power Platform RBAC controls the user or service principal's access to resources at the listed scope; these permissions are not token scopes.\r\n\r\nWhere Power Platform RBAC is enabled, all permissions listed in the same row are required together. Tables also identify supported Microsoft Entra administrator role alternatives. An application consent grant alone is not a resource role assignment. Cross-tenant connection reports require a supported administrator role and do not support resource-scoped Power Platform RBAC access.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | No additional operation-specific scope is specified. Use a delegated access token for Power Platform API. | Access-token tenant. |\r\n| Power Platform RBAC | Not supported for this operation; a supported Microsoft Entra administrator role is required. | Not applicable. |\r\n| Microsoft Entra role | Global Administrator or Power Platform Administrator. | Tenant. |\r\n\r\nA Power Platform RBAC assignment alone does not grant access to this report operation. Application-only access is not supported.",
         "operationId": "GetCrossTenantConnectionReport",
         "produces": [
           "application/json"
@@ -1191,6 +1301,11 @@
           },
           "404": {
             "description": "Not Found."
+          }
+        },
+        "x-ms-examples": {
+          "Get a cross-tenant connection report": {
+            "$ref": "./examples/GetCrossTenantConnectionReport.json"
           }
         }
       }
@@ -1243,14 +1358,25 @@
           "enum": [
             "NotSpecified",
             "EnvironmentGroup",
-            "Environment"
+            "Environment",
+            "Tenant"
           ],
           "type": "string",
           "example": "EnvironmentGroup"
+        },
+        "assignmentOverrides": {
+          "description": "Overrides that include or exclude resources from the assignment.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PolicyAssignmentOverride"
+          }
         }
       }
     },
     "PolicyRequest": {
+      "required": [
+        "name"
+      ],
       "type": "object",
       "properties": {
         "name": {
@@ -1277,7 +1403,7 @@
         "tenantId": {
           "description": "The unique identifier of the tenant.",
           "type": "string",
-          "example": "d8d86e5f-13e9-4bb5-bb94-0f99b507cd15"
+          "example": "11111111-1111-4111-8111-111111111111"
         },
         "name": {
           "description": "The name of the policy.",
@@ -1289,6 +1415,11 @@
           "description": "The date and time when the policy was last modified.",
           "type": "string",
           "example": "2025-04-11T13:41:32.0000000+00:00"
+        },
+        "lastModifiedOffset": {
+          "format": "date-time",
+          "description": "The last-modified date and time including the time-zone offset.",
+          "type": "string"
         },
         "ruleSets": {
           "type": "array",
@@ -1320,9 +1451,14 @@
           "description": "The inputs for the rule set, which may vary based on the rule.",
           "type": "object",
           "example": {
-            "AllowedConnectorList": [],
+            "AllowedConnectorList": [ ],
             "tsg": ""
           }
+        },
+        "lastModifiedDate": {
+          "format": "date-time",
+          "description": "The last-modified date and time of the rule set.",
+          "type": "string"
         }
       }
     },
@@ -1396,7 +1532,8 @@
         "Flow",
         "App",
         "AuthoringBot",
-        "UsersBot"
+        "UsersBot",
+        "MicrosoftApp"
       ],
       "type": "string",
       "example": "App"
@@ -1484,6 +1621,11 @@
           "items": {
             "$ref": "#/definitions/MgGovRule"
           }
+        },
+        "lastModifiedDate": {
+          "format": "date-time",
+          "description": "The last-modified date and time of these rule-set parameters.",
+          "type": "string"
         }
       }
     },
@@ -1597,17 +1739,17 @@
           "type": "string"
         },
         "requestDate": {
-          "format": "date-time",
+          "format": "date",
           "description": "The date when the cross-tenant connection report was requested.",
           "type": "string"
         },
         "startDate": {
-          "format": "date-time",
+          "format": "date",
           "description": "The start of the report date window.",
           "type": "string"
         },
         "endDate": {
-          "format": "date-time",
+          "format": "date",
           "description": "The end of the report date window.",
           "type": "string"
         },

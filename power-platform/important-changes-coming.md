@@ -1,7 +1,7 @@
 ---
 title: Important changes (deprecations) coming in Power Platform
 description: Important changes (deprecations) coming in Power Platform 
-ms.date: 11/23/2026
+ms.date: 12/11/2026
 ai-usage: ai-assisted
 ms.topic: concept-article
 ms.subservice: admin
@@ -81,7 +81,7 @@ Makers can also [create a flow manually](/power-automate/get-started-logic-flow#
 
 ## Deprecation of cross-environment comment import and export
 
-After December 31, 2026, the dedicated action for importing and exporting comments between environments in Power Platform component designers, including the model-driven app designer, won't be available.
+After January 11, 2027, the dedicated action for importing and exporting comments between environments in Power Platform component designers, including the model-driven app designer, won't be available.
 
 ### Impact
 

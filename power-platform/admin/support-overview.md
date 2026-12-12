@@ -10,6 +10,7 @@ author: EllenWehrle
 ms.author: ellenwehrle
 ms.contributors:
   - mmaasjo
+ms.subservice: admin
 ---
 
 # Support for Microsoft Power Platform and Dynamics 365 apps

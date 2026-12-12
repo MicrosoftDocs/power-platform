@@ -6,6 +6,7 @@ ms.author: laalexan
 ms.reviewer: ellenwehrle
 ms.topic: overview
 ms.date: 07/28/2026
+ms.subservice: admin
 ---
 
 # Configure sensitivity labels for emails

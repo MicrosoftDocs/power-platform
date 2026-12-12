@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "api-version": "2024-10-01",
+    "body": {
+      "ruleSets": [
+        {
+          "version": "1.0",
+          "id": "BlockUnmanagedCustomization",
+          "inputs": {
+            "IsLockdownOfUnmanagedCustomizationEnabled": false
+          }
+        }
+      ],
+      "name": "Example governance policy"
+    }
+  },
+  "responses": {
+    "201": {
+      "body": {
+        "id": "55555555-5555-4555-8555-555555555555",
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "name": "Example governance policy",
+        "lastModifiedOffset": "2026-12-01T04:00:00-08:00",
+        "lastModified": "2026-12-01T12:00:00Z",
+        "ruleSets": [
+          {
+            "id": "BlockUnmanagedCustomization",
+            "version": "1.0",
+            "inputs": {
+              "IsLockdownOfUnmanagedCustomizationEnabled": false
+            },
+            "lastModifiedDate": "2026-12-01T12:00:00Z"
+          }
+        ],
+        "ruleSetCount": 1
+      }
+    }
+  }
+}

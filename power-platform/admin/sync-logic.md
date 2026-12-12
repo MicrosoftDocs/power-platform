@@ -2,7 +2,6 @@
 title: Synchronization logic for appointments, contacts, and tasks
 description: Learn how appointments, contacts, and tasks are synchronized between Dynamics 365 and Outlook.
 author: danamartens
-ms.service: power-platform
 ms.component: pa-admin
 ms.topic: concept-article
 ms.date: 10/14/2025

@@ -1,0 +1,22 @@
+{
+  "parameters": {
+    "api-version": "2024-10-01",
+    "includeRuleSetCounts": true,
+    "environmentGroupId": "33333333-3333-4333-8333-333333333333"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "policyId": "55555555-5555-4555-8555-555555555555",
+            "tenantId": "11111111-1111-4111-8111-111111111111",
+            "resourceId": "33333333-3333-4333-8333-333333333333",
+            "resourceType": "EnvironmentGroup",
+            "assignmentOverrides": []
+          }
+        ]
+      }
+    }
+  }
+}

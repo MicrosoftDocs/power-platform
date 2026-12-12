@@ -7,6 +7,7 @@ ms.author: pmantha
 ms.reviewer: ellenwehrle
 ms.date: 07/21/2026
 ms.topic: concept-article
+ms.subservice: admin
 ---
 
 # Environment group rules gallery 

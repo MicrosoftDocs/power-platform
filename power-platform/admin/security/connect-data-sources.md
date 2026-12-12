@@ -1,14 +1,13 @@
 ---
-title: Connecting and authenticating to data sources
+title: Connect and authenticate to data sources
 description: Learn how Power Platform connects and authenticates to external data sources.
-ms.date: 08/25/2023
-ms.service: power-platform
+ms.date: 12/11/2026
 ms.topic: how-to
 ms.custom: "admin-security"
 ms.collection: get-started
-author: rashmansur
+author: EllenWehrle
 ms.subservice: admin
-ms.author: rashmim 
+ms.author: ellenwehrle 
 ms.reviewer: ellenwehrle
 search.audienceType: 
   - admin
@@ -17,13 +16,13 @@ contributors:
   - lancedMicrosoft
 ---
 
-# Connecting and authenticating to data sources
+# Connect and authenticate to data sources
 
 Connecting and authenticating to a data source is done separately from authenticating to a Power Platform service.
 
 Let's look first at how Power Platform services connect with data sources. Power Platform services connect to external data sources in various ways, but the general pattern is the same. Then, we'll look at how the connections are authenticated. Authentication credentials may be the same or they may be different, depending on the app and the data sources it uses.
 
-## Connecting to Microsoft Dataverse
+## Connect to Microsoft Dataverse
 
 Power Apps canvas and model-driven apps connect directly to Dataverse without the need for a separate connector. (Canvas apps store consent to work with other environments in the Power Apps Resource Provider (RP).) Power Automate authenticates using an API Hub, but all data interactions after that are direct to Dataverse. Both Power Apps and Power Automate support legacy connectors that access Dataverse using connectors (for example, [Dynamics 365 (deprecated)](/connectors/dynamicscrmonline/) and [Microsoft Dataverse (legacy)](/connectors/commondataservice/)).
 
@@ -37,7 +36,7 @@ The following diagram illustrates how canvas apps work with Dataverse.
 1. Power Apps back-end services request data directly from Dataverse.
 1. Dataverse returns query results back to Power Apps back-end services.
 
-## Connecting to other data sources
+## Connect to other data sources
 
 In general, Power Platform services use connectors to work with external data sources that aren't Dataverse. The following diagram illustrates a typical pathway using an [Azure API Management (APIM) connector](/azure/api-management/api-management-key-concepts).
 
@@ -58,7 +57,7 @@ In general, Power Platform services use connectors to work with external data so
 1. The data source returns the requested data to the connector.
 1. The connector passes the data back to the Power Platform back-end cluster.
 
-## Authenticating to data sources
+## Authenticate to data sources
 
 Users authenticate to the Power Platform service first. Then, separately, users authenticate to a data source using the credentials the connector requires. The API Hub credentials service always stores and manages credentials.
 
@@ -71,7 +70,7 @@ There are two types of data source authentication methods in Power Apps: *explic
 
 We recommend you use explicit authentication whenever possible. It's more secure.
 
-Even in the case of explicit authentication, it's important to remember that it’s the user’s rights on a data source that determines what the user can see and edit. 
+Even in the case of explicit authentication, it's important to remember that it's the user's rights on a data source that determines what the user can see and edit. 
 
 For example, suppose you have a SharePoint list that includes **Name** and **Salary** columns. You then build an app that exposes only the **Name** column. This means that users have access only to the **Name** column in your app.
 
@@ -79,7 +78,7 @@ However, suppose your users have SharePoint list permissions that allow them to 
 
 Learn more about the [difference between explicit and implicit connections](/powerapps/maker/canvas-apps/connections/sql-server-security#difference-between-explicit-and-implicit-connections). Although the article refers to SQL Server, it applies to all relational databases.
 
-### Related articles
+## Related articles
 
 - [Security overview](security-overview.md)  
 - [Authenticating to Power Platform services](./authenticate-services.md)  
@@ -88,3 +87,4 @@ Learn more about the [difference between explicit and implicit connections](/pow
 - [Connect canvas apps to Microsoft Dataverse](/powerapps/maker/canvas-apps/connections/connection-common-data-service)
 - [Difference between explicit and implicit connections](/powerapps/maker/canvas-apps/connections/sql-server-security#difference-between-explicit-and-implicit-connections)
 - [Power Platform connectors reference - Microsoft Dataverse](/connectors/commondataserviceforapps/)
+- [What is the Microsoft catalog for MCP servers?](/mcp-servers/)

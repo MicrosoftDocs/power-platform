@@ -2,7 +2,6 @@
 title: Managed operations
 description: Learn how to use managed operations capabilities in Microsoft Power Platform to effectively build, deploy, and operate your workloads.
 ms.date: 05/04/2026
-ms.service: power-platform
 ms.topic: overview
 ms.custom: NewPPAC
 ms.collection: get-started

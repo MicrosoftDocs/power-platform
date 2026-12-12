@@ -16,7 +16,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "List environment group role assignments.",
-        "description": "Retrieves a list of role assignments for the specified environment group. Preview.",
+        "description": "Retrieves a list of role assignments for the specified environment group. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Read` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Read` | `/tenants/{tenantId}/environmentGroups/{environmentGroupId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls. A qualifying inherited role assignment can also grant access at this scope.",
         "operationId": "ListEnvironmentGroupRoleAssignments",
         "produces": [
           "application/json"
@@ -57,6 +57,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List environment group role assignments": {
+            "$ref": "./examples/ListEnvironmentGroupRoleAssignments.json"
+          }
         }
       },
       "post": {
@@ -64,7 +69,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "Create environment group role assignment.",
-        "description": "Creates a new role assignment for the specified environment group. Preview.",
+        "description": "Creates a new role assignment for the specified environment group. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Write` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Write` | `/tenants/{tenantId}/environmentGroups/{environmentGroupId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls. Read permission does not allow creating assignments.",
         "operationId": "CreateEnvironmentGroupRoleAssignment",
         "consumes": [
           "application/json"
@@ -98,10 +103,10 @@
           }
         ],
         "responses": {
-          "201": {
+          "200": {
             "description": "Role assignment created.",
             "schema": {
-              "$ref": "#/definitions/RoleAssignmentResponse"
+              "$ref": "#/definitions/AuthorizationRoleAssignment"
             }
           },
           "400": {
@@ -116,6 +121,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Create an environment group role assignment": {
+            "$ref": "./examples/CreateEnvironmentGroupRoleAssignment.json"
+          }
         }
       }
     },
@@ -125,8 +135,11 @@
           "RoleBasedAccessControl"
         ],
         "summary": "Delete environment group role assignment.",
-        "description": "Deletes a role assignment by ID for the specified environment group. Preview.",
+        "description": "Deletes a role assignment by ID for the specified environment group. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Write` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Delete` | `/tenants/{tenantId}/environmentGroups/{environmentGroupId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls. Deleting requires the distinct RBAC delete permission, not only write permission.",
         "operationId": "DeleteEnvironmentGroupRoleAssignment",
+        "produces": [
+          "application/json"
+        ],
         "parameters": [
           {
             "in": "path",
@@ -152,6 +165,12 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "The deleted role assignment.",
+            "schema": {
+              "$ref": "#/definitions/AuthorizationRoleAssignment"
+            }
+          },
           "204": {
             "description": "Role assignment deleted successfully."
           },
@@ -167,6 +186,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Delete an environment group role assignment": {
+            "$ref": "./examples/DeleteEnvironmentGroupRoleAssignment.json"
+          }
         }
       }
     },
@@ -176,7 +200,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "Search environment role assignments.",
-        "description": "Searches role assignments for the specified environment, with optional transitive lookup up to parent scopes or down into nested scopes. Preview.",
+        "description": "Searches role assignments for the specified environment, with optional transitive lookup up to parent scopes or down into nested scopes. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Read` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Read` | `/tenants/{tenantId}` |\r\n\r\nThis POST operation is a read-only search. It requires tenant-scoped read permission because results can include tenant assignments. An environment-scoped reader role alone is insufficient, even when `includeParentScopes` is false.",
         "operationId": "SearchEnvironmentRoleAssignments",
         "consumes": [
           "application/json"
@@ -234,6 +258,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Search environment role assignments for a principal": {
+            "$ref": "./examples/SearchEnvironmentRoleAssignments.json"
+          }
         }
       }
     },
@@ -243,7 +272,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "List environment role assignments.",
-        "description": "Retrieves a list of role assignments for the specified environment. Preview.",
+        "description": "Retrieves a list of role assignments for the specified environment. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Read` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Read` | `/tenants/{tenantId}/environments/{environmentId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls. A qualifying inherited role assignment can also grant access at this scope.",
         "operationId": "ListEnvironmentRoleAssignments",
         "produces": [
           "application/json"
@@ -284,6 +313,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List environment role assignments": {
+            "$ref": "./examples/ListEnvironmentRoleAssignments.json"
+          }
         }
       },
       "post": {
@@ -291,7 +325,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "Create environment role assignment.",
-        "description": "Creates a new role assignment for the specified environment. Preview.",
+        "description": "Creates a new role assignment for the specified environment. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Write` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Write` | `/tenants/{tenantId}/environments/{environmentId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls. Read permission does not allow creating assignments.",
         "operationId": "CreateEnvironmentRoleAssignment",
         "consumes": [
           "application/json"
@@ -325,10 +359,10 @@
           }
         ],
         "responses": {
-          "201": {
+          "200": {
             "description": "Role assignment created.",
             "schema": {
-              "$ref": "#/definitions/RoleAssignmentResponse"
+              "$ref": "#/definitions/AuthorizationRoleAssignment"
             }
           },
           "400": {
@@ -343,6 +377,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Create an environment role assignment": {
+            "$ref": "./examples/CreateEnvironmentRoleAssignment.json"
+          }
         }
       }
     },
@@ -352,8 +391,11 @@
           "RoleBasedAccessControl"
         ],
         "summary": "Delete environment role assignment.",
-        "description": "Deletes a role assignment by ID for the specified environment. Preview.",
+        "description": "Deletes a role assignment by ID for the specified environment. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Write` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Delete` | `/tenants/{tenantId}/environments/{environmentId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls. Deleting requires the distinct RBAC delete permission, not only write permission.",
         "operationId": "DeleteEnvironmentRoleAssignment",
+        "produces": [
+          "application/json"
+        ],
         "parameters": [
           {
             "in": "path",
@@ -379,6 +421,12 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "The deleted role assignment.",
+            "schema": {
+              "$ref": "#/definitions/AuthorizationRoleAssignment"
+            }
+          },
           "204": {
             "description": "Role assignment deleted successfully."
           },
@@ -394,6 +442,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Delete an environment role assignment": {
+            "$ref": "./examples/DeleteEnvironmentRoleAssignment.json"
+          }
         }
       }
     },
@@ -403,7 +456,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "Search role assignments.",
-        "description": "Searches role assignments by scope, principal, and permission, with optional transitive lookup up to parent scopes or down into nested scopes. Preview.",
+        "description": "Searches role assignments by scope, principal, and permission, with optional transitive lookup up to parent scopes or down into nested scopes. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Read` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Read` | `/tenants/{tenantId}` |\r\n\r\nThis POST operation is a read-only search. Its authorization scope is the tenant, even when the request body filters to a nested resource.",
         "operationId": "SearchRoleAssignments",
         "consumes": [
           "application/json"
@@ -454,6 +507,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Search tenant role assignments for a principal": {
+            "$ref": "./examples/SearchRoleAssignments.json"
+          }
         }
       }
     },
@@ -463,7 +521,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "List role assignments.",
-        "description": "Retrieves a list of role assignments. Preview.",
+        "description": "Retrieves a list of role assignments. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Read` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Read` | `/tenants/{tenantId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls.",
         "operationId": "ListRoleAssignments",
         "produces": [
           "application/json"
@@ -497,6 +555,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List tenant role assignments": {
+            "$ref": "./examples/ListRoleAssignments.json"
+          }
         }
       },
       "post": {
@@ -504,7 +567,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "Create role assignment.",
-        "description": "Creates a new role assignment. Preview.",
+        "description": "Creates a new role assignment. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Write` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Write` | `/tenants/{tenantId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls. Read permission does not allow creating assignments.",
         "operationId": "CreateRoleAssignment",
         "consumes": [
           "application/json"
@@ -531,10 +594,10 @@
           }
         ],
         "responses": {
-          "201": {
+          "200": {
             "description": "Role assignment created.",
             "schema": {
-              "$ref": "#/definitions/RoleAssignmentResponse"
+              "$ref": "#/definitions/AuthorizationRoleAssignment"
             }
           },
           "400": {
@@ -549,6 +612,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Create a tenant role assignment": {
+            "$ref": "./examples/CreateRoleAssignment.json"
+          }
         }
       }
     },
@@ -558,8 +626,11 @@
           "RoleBasedAccessControl"
         ],
         "summary": "Delete role assignment.",
-        "description": "Deletes a role assignment by ID. Preview.",
+        "description": "Deletes a role assignment by ID. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Write` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Delete` | `/tenants/{tenantId}` |\r\n\r\nThe RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls. Deleting requires the distinct RBAC delete permission, not only write permission.",
         "operationId": "DeleteRoleAssignment",
+        "produces": [
+          "application/json"
+        ],
         "parameters": [
           {
             "in": "path",
@@ -578,6 +649,12 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "The deleted role assignment.",
+            "schema": {
+              "$ref": "#/definitions/AuthorizationRoleAssignment"
+            }
+          },
           "204": {
             "description": "Role assignment deleted successfully."
           },
@@ -593,6 +670,11 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "Delete a tenant role assignment": {
+            "$ref": "./examples/DeleteRoleAssignment.json"
+          }
         }
       }
     },
@@ -602,7 +684,7 @@
           "RoleBasedAccessControl"
         ],
         "summary": "List role definitions.",
-        "description": "Retrieves a list of role definitions. Preview.",
+        "description": "Retrieves a list of role definitions. Preview.\n\n## Permissions\r\n\r\nChoose the least privileged permissions needed for this operation. Delegated permissions are consented scopes in the application's access token. Power Platform RBAC determines whether the signed-in user or service principal can access the resource at the listed scope. Delegated calls require both applicable checks. App-only calls require an authorized application with the listed Power Platform RBAC permission.\r\n\r\nThe tenant ID is derived from the access token. Application consent alone does not grant access to Power Platform resources.\n\n| Authorization control | Least-privileged permission | Required scope |\r\n|:--|:--|:--|\r\n| Delegated permissions | `Authorization.Read` | Calling application's delegated grant. |\r\n| Power Platform RBAC | `Authorization.RoleAssignments.Read` | `/tenants/{tenantId}` |\r\n\r\nThe role-definition discovery endpoint uses the role-assignment read permission. The RBAC permission applies to the signed-in user for delegated calls and to the service principal for app-only calls.",
         "operationId": "ListRoleDefinitions",
         "produces": [
           "application/json"
@@ -636,42 +718,148 @@
           "500": {
             "description": "Internal Server Error - Unexpected server error."
           }
+        },
+        "x-ms-examples": {
+          "List role definitions": {
+            "$ref": "./examples/ListRoleDefinitions.json"
+          }
         }
       }
     }
   },
   "definitions": {
+    "AuthorizationRoleDefinition": {
+      "description": "A Power Platform role definition.",
+      "type": "object",
+      "properties": {
+        "roleDefinitionId": {
+          "format": "uuid",
+          "description": "The role definition ID.",
+          "type": "string"
+        },
+        "roleDefinitionName": {
+          "description": "The display name of the role definition.",
+          "type": "string"
+        },
+        "description": {
+          "description": "The access granted by the role definition.",
+          "type": "string"
+        },
+        "roleType": {
+          "description": "The type of role.",
+          "type": "string"
+        },
+        "assignableScopes": {
+          "description": "Scope templates at which the role can be assigned.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "restrictedScopes": {
+          "description": "Scope templates at which the role cannot be assigned.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "permissions": {
+          "description": "Power Platform RBAC permissions granted by the role.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "permissionsExceptions": {
+          "description": "Permissions excluded from the role.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "RoleDefinitionResponse": {
       "description": "The available role definitions for assignment.",
       "type": "object",
       "properties": {
+        "@odata.context": {
+          "description": "The OData metadata context for the collection.",
+          "type": "string"
+        },
         "value": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "roleDefinitionId": {
-                "description": "Role definition ID",
-                "type": "string",
-                "example": "roleDef1"
-              },
-              "roleDefinitionName": {
-                "description": "Role definition name",
-                "type": "string",
-                "example": "Power Platform Admin"
-              },
-              "permissions": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "example": [
-                  "Read",
-                  "Write"
-                ]
-              }
-            }
+            "$ref": "#/definitions/AuthorizationRoleDefinition"
           }
+        },
+        "@odata.nextLink": {
+          "description": "The URL to retrieve the next page, when more results are available.",
+          "type": "string"
+        }
+      }
+    },
+    "AuthorizationRoleAssignment": {
+      "description": "A Power Platform role assignment.",
+      "type": "object",
+      "properties": {
+        "@odata.context": {
+          "description": "The OData metadata context for the assignment.",
+          "type": "string"
+        },
+        "roleAssignmentId": {
+          "format": "uuid",
+          "description": "The role assignment ID.",
+          "type": "string"
+        },
+        "principalObjectId": {
+          "format": "uuid",
+          "description": "The object ID of the principal receiving the role.",
+          "type": "string"
+        },
+        "roleDefinitionId": {
+          "format": "uuid",
+          "description": "The ID of the assigned role definition.",
+          "type": "string"
+        },
+        "scope": {
+          "description": "The fully qualified scope to which the assignment applies.",
+          "type": "string"
+        },
+        "principalType": {
+          "description": "The type of the assigned principal, such as User, Group, or ApplicationUser.",
+          "type": "string"
+        },
+        "createdByPrincipalType": {
+          "description": "The type of principal that created the assignment.",
+          "type": "string"
+        },
+        "createdByPrincipalObjectId": {
+          "format": "uuid",
+          "description": "The object ID of the principal that created the assignment.",
+          "type": "string"
+        },
+        "createdOn": {
+          "format": "date-time",
+          "description": "The date and time when the assignment was created.",
+          "type": "string"
+        },
+        "expiresOn": {
+          "format": "date-time",
+          "description": "The assignment expiration time, or null if no expiration is set.",
+          "type": "string"
+        },
+        "source": {
+          "description": "The source of the assignment, such as Direct for a persisted assignment.",
+          "type": "string"
+        },
+        "entraRoleName": {
+          "description": "The Entra role name for a virtual Entra grant, or null when not applicable.",
+          "type": "string"
+        },
+        "dataverseRoleName": {
+          "description": "The Dataverse role name for a virtual Dataverse grant, or null when not applicable.",
+          "type": "string"
         }
       }
     },
@@ -679,75 +867,48 @@
       "description": "The role assignments.",
       "type": "object",
       "properties": {
+        "@odata.context": {
+          "description": "The OData metadata context for the collection.",
+          "type": "string"
+        },
         "value": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "roleAssignmentId": {
-                "description": "Role assignment ID",
-                "type": "string",
-                "example": "assignment1"
-              },
-              "principalObjectId": {
-                "description": "The ID of the assigned principal",
-                "type": "string",
-                "example": "user123"
-              },
-              "roleDefinitionId": {
-                "description": "The ID of the role definition",
-                "type": "string",
-                "example": "roleDef1"
-              },
-              "scope": {
-                "description": "The assignment scope",
-                "type": "string",
-                "example": "environment/abc"
-              },
-              "principalType": {
-                "description": "The type of the principal",
-                "type": "string",
-                "example": "ApplicationUser"
-              },
-              "createdByPrincipalType": {
-                "description": "The type of the creator principal",
-                "type": "string",
-                "example": "User"
-              },
-              "createdByPrincipalObjectId": {
-                "description": "The ID of the creator principal",
-                "type": "string",
-                "example": "user123"
-              },
-              "createdOn": {
-                "format": "date-time",
-                "description": "The date and time when the assignment was created",
-                "type": "string",
-                "example": "2025-11-04T15:30:00.0000000+00:00"
-              }
-            }
+            "$ref": "#/definitions/AuthorizationRoleAssignment"
           }
+        },
+        "@odata.nextLink": {
+          "description": "The URL to retrieve the next page, when more results are available.",
+          "type": "string"
         }
       }
     },
     "RoleAssignmentRequest": {
       "description": "Request to assign a role to a principal.",
+      "required": [
+        "principalObjectId",
+        "roleDefinitionId",
+        "scope",
+        "principalType"
+      ],
       "type": "object",
       "properties": {
         "principalObjectId": {
+          "format": "uuid",
           "description": "The ID of the principal to assign",
           "type": "string",
-          "example": "user123"
+          "example": "22222222-2222-4222-8222-222222222222"
         },
         "roleDefinitionId": {
+          "format": "uuid",
           "description": "The ID of the role definition",
           "type": "string",
-          "example": "roleDef1"
+          "example": "c886ad2e-27f7-4874-8381-5849b8d8a090"
         },
         "scope": {
           "description": "The assignment scope",
           "type": "string",
-          "example": "environment/abc"
+          "example": "/tenants/11111111-1111-4111-8111-111111111111"
         },
         "principalType": {
           "description": "The type of the principal",
@@ -766,7 +927,7 @@
         "scope": {
           "description": "The scope to filter role assignments by",
           "type": "string",
-          "example": "environment/abc"
+          "example": "/tenants/11111111-1111-4111-8111-111111111111"
         },
         "principalType": {
           "description": "The type of the principal to filter by",
@@ -774,14 +935,15 @@
           "example": "ApplicationUser"
         },
         "principalObjectId": {
+          "format": "uuid",
           "description": "The ID of the principal to filter by",
           "type": "string",
-          "example": "user123"
+          "example": "22222222-2222-4222-8222-222222222222"
         },
         "permission": {
           "description": "The permission to filter by",
           "type": "string",
-          "example": "Read"
+          "example": "Authorization.RoleAssignments.Read"
         },
         "includeNestedScopes": {
           "description": "Whether to include role assignments from scopes nested under the provided scope",
@@ -819,59 +981,19 @@
       "description": "A page of role assignments matching the search filters.",
       "type": "object",
       "properties": {
+        "@odata.context": {
+          "description": "The OData metadata context for the collection.",
+          "type": "string"
+        },
         "value": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "roleAssignmentId": {
-                "description": "Role assignment ID",
-                "type": "string",
-                "example": "assignment1"
-              },
-              "principalObjectId": {
-                "description": "The ID of the assigned principal",
-                "type": "string",
-                "example": "user123"
-              },
-              "roleDefinitionId": {
-                "description": "The ID of the role definition",
-                "type": "string",
-                "example": "roleDef1"
-              },
-              "scope": {
-                "description": "The assignment scope",
-                "type": "string",
-                "example": "environment/abc"
-              },
-              "principalType": {
-                "description": "The type of the principal",
-                "type": "string",
-                "example": "ApplicationUser"
-              },
-              "createdByPrincipalType": {
-                "description": "The type of the creator principal",
-                "type": "string",
-                "example": "User"
-              },
-              "createdByPrincipalObjectId": {
-                "description": "The ID of the creator principal",
-                "type": "string",
-                "example": "user123"
-              },
-              "createdOn": {
-                "format": "date-time",
-                "description": "The date and time when the assignment was created",
-                "type": "string",
-                "example": "2025-11-04T15:30:00.0000000+00:00"
-              },
-              "source": {
-                "description": "Where the role assignment came from, such as a directly stored assignment or a virtual grant from an Entra or Dataverse role",
-                "type": "string",
-                "example": "Direct"
-              }
-            }
+            "$ref": "#/definitions/AuthorizationRoleAssignment"
           }
+        },
+        "@odata.nextLink": {
+          "description": "The URL to retrieve the next page, when more results are available.",
+          "type": "string"
         },
         "nextLink": {
           "description": "The URL to retrieve the next page of results, or null if there are no more pages",

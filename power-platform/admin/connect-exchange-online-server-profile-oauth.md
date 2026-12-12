@@ -11,6 +11,7 @@ search.audienceType:
   - admin
 ms.custom: sfi-image-nochange
 contributors: krishnapallavi
+ms.subservice: admin
 ---
 
 # Exchange Online cross-tenant authentication

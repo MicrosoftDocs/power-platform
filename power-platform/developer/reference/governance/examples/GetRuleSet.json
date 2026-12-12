@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "api-version": "2024-10-01",
+    "groupId": "33333333-3333-4333-8333-333333333333"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "parameters": [],
+            "id": "66666666-6666-4666-8666-666666666666",
+            "lastModified": "2026-12-01T12:00:00Z",
+            "environmentFilter": {
+              "type": "Include",
+              "values": [
+                {
+                  "id": "33333333-3333-4333-8333-333333333333",
+                  "type": "EnvironmentGroup"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

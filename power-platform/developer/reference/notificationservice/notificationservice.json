@@ -1,0 +1,470 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Microsoft Power Platform REST API - notificationservice",
+    "description": "Unified API for all administrative capabilities in Microsoft Power Platform.",
+    "version": "2024-10-01"
+  },
+  "host": "api.powerplatform.com",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/notificationservice/public/notifications/active": {
+      "get": {
+        "tags": [
+          "NotificationService"
+        ],
+        "summary": "Get active notifications",
+        "description": "Returns active notifications visible to the authenticated delegated user across target surfaces, with localized presentations grouped by matching content and language. Supports notifications applicable to tenant admins.",
+        "operationId": "GetActiveNotifications",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "targetSurfaces",
+            "description": "Comma-separated target surfaces. Expected values: PPAC, PowerPagesMakerPortal, PowerAppsMakerPortal, PowerAutomateMakerPortal, ModelApps, PublicAPI.",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "notificationTypes",
+            "description": "Comma-separated notification types. Expected values: Notification, Announcement, Banner.",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "includeDismissed",
+            "description": "Whether to include dismissed notifications.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "in": "query",
+            "name": "startDateTimeUtc",
+            "description": "The earliest notification validity start time (ISO 8601 UTC timestamp or YYYY-MM-DD).",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "endDateTimeUtc",
+            "description": "The latest notification validity start time (ISO 8601 UTC timestamp or YYYY-MM-DD). Defaults to the current UTC time.",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "language",
+            "description": "The preferred notification language.",
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "api-version",
+            "description": "The API version.",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A list of active notifications.",
+            "schema": {
+              "$ref": "#/definitions/ActiveNotificationsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request.",
+            "schema": {
+              "$ref": "#/definitions/NotificationErrorResponse"
+            }
+          },
+          "401": {
+            "description": "Unauthorized."
+          },
+          "403": {
+            "description": "Forbidden.",
+            "schema": {
+              "$ref": "#/definitions/NotificationErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "schema": {
+              "$ref": "#/definitions/NotificationErrorResponse"
+            }
+          }
+        },
+        "x-ms-cli-default-columns": [
+          "notificationId",
+          "severity",
+          "notificationType",
+          "validTo"
+        ]
+      }
+    },
+    "/notificationservice/public/notifications/status": {
+      "post": {
+        "tags": [
+          "NotificationService"
+        ],
+        "summary": "Update notification status",
+        "description": "Updates the calling user's notification status to Dismissed for up to 100 distinct notification IDs. Notifications remain dismissed until the cooldown expires.",
+        "operationId": "UpdateNotificationStatus",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "api-version",
+            "description": "The API version.",
+            "required": true,
+            "type": "string",
+            "default": "2024-10-01"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "The notification status and notification IDs to update.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/NotificationStatusUpdateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notification statuses updated successfully.",
+            "schema": {
+              "$ref": "#/definitions/NotificationStatusUpdateResult"
+            }
+          },
+          "207": {
+            "description": "Per-notification results with one or more failed updates.",
+            "schema": {
+              "$ref": "#/definitions/NotificationStatusUpdateResult"
+            }
+          },
+          "400": {
+            "description": "Bad Request.",
+            "schema": {
+              "$ref": "#/definitions/NotificationErrorResponse"
+            }
+          },
+          "401": {
+            "description": "Unauthorized."
+          },
+          "403": {
+            "description": "Forbidden.",
+            "schema": {
+              "$ref": "#/definitions/NotificationErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "schema": {
+              "$ref": "#/definitions/NotificationErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "ActiveNotificationsResponse": {
+      "description": "Active notifications for the calling user.",
+      "required": [
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "value": {
+          "description": "The active notifications.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ActiveNotification"
+          }
+        }
+      }
+    },
+    "ActiveNotification": {
+      "description": "A notification and its grouped presentations.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "format": "uuid",
+          "description": "The notification ID.",
+          "type": "string"
+        },
+        "validFrom": {
+          "format": "date-time",
+          "description": "The inclusive notification validity start time in UTC.",
+          "type": "string"
+        },
+        "validTo": {
+          "format": "date-time",
+          "description": "The inclusive notification validity end time in UTC.",
+          "type": "string"
+        },
+        "severity": {
+          "description": "The notification severity name.",
+          "enum": [
+            "Other",
+            "Info",
+            "Warning",
+            "Critical"
+          ],
+          "type": "string"
+        },
+        "notificationType": {
+          "description": "The notification type name.",
+          "enum": [
+            "Notification",
+            "Announcement",
+            "Banner"
+          ],
+          "type": "string"
+        },
+        "category": {
+          "description": "The notification category name.",
+          "enum": [
+            "Other",
+            "General",
+            "Events",
+            "NewsAndUpdatedFeatures",
+            "ExclusiveOffers",
+            "Recommendations",
+            "Monitoring",
+            "Licensing"
+          ],
+          "type": "string"
+        },
+        "presentations": {
+          "description": "The grouped notification presentations.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NotificationPresentation"
+          }
+        }
+      }
+    },
+    "NotificationPresentation": {
+      "description": "A localized notification presentation shared across target surfaces.",
+      "type": "object",
+      "properties": {
+        "targetSurfaces": {
+          "description": "The target surfaces.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolvedRole": {
+          "description": "The resolved audience role name.",
+          "type": "string"
+        },
+        "isNewNotification": {
+          "description": "Whether the notification is new to the calling user.",
+          "type": "boolean"
+        },
+        "notificationTitle": {
+          "description": "The localized notification title.",
+          "type": "string"
+        },
+        "notificationContent": {
+          "description": "The localized notification content.",
+          "type": "string"
+        },
+        "actionLinks": {
+          "description": "The localized action links.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NotificationActionLink"
+          }
+        }
+      }
+    },
+    "NotificationActionLink": {
+      "description": "A notification action link.",
+      "type": "object",
+      "properties": {
+        "actionPriority": {
+          "description": "The action priority. Expected values: Primary, Secondary.",
+          "type": "string"
+        },
+        "displayType": {
+          "description": "The display type. Expected values: Button, Hyperlink.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The localized action label.",
+          "type": "string"
+        },
+        "url": {
+          "description": "The action link URL.",
+          "type": "string"
+        }
+      }
+    },
+    "NotificationStatusUpdateRequest": {
+      "description": "The notification status update request.",
+      "required": [
+        "status",
+        "notificationIds"
+      ],
+      "type": "object",
+      "properties": {
+        "status": {
+          "description": "The notification status. Expected value: Dismissed.",
+          "enum": [
+            "Dismissed"
+          ],
+          "type": "string"
+        },
+        "notificationIds": {
+          "description": "The notification IDs, with a maximum of 100 distinct IDs.",
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "NotificationStatusUpdateResult": {
+      "description": "The notification status update results.",
+      "type": "object",
+      "properties": {
+        "totalAttempted": {
+          "format": "int32",
+          "description": "The number of distinct notification IDs attempted.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "successfulCount": {
+          "format": "int32",
+          "description": "The number of successful notification status updates.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "failedCount": {
+          "format": "int32",
+          "description": "The number of failed notification status updates.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "successfulNotificationIds": {
+          "description": "The successfully updated notification IDs.",
+          "type": "array",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "failedItems": {
+          "description": "Per-notification failures.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NotificationFailedStatusItem"
+          }
+        },
+        "isCompleteSuccess": {
+          "description": "Whether all notification status updates succeeded.",
+          "type": "boolean",
+          "readOnly": true
+        },
+        "isPartialSuccess": {
+          "description": "Whether some notification status updates succeeded.",
+          "type": "boolean",
+          "readOnly": true
+        },
+        "isCompleteFailure": {
+          "description": "Whether all notification status updates failed.",
+          "type": "boolean",
+          "readOnly": true
+        }
+      }
+    },
+    "NotificationFailedStatusItem": {
+      "description": "The failure details for a notification status update.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "format": "uuid",
+          "description": "The notification ID.",
+          "type": "string"
+        },
+        "errorMessage": {
+          "description": "The notification status update error.",
+          "type": "string"
+        },
+        "exceptionType": {
+          "description": "The failure category.",
+          "type": "string"
+        }
+      }
+    },
+    "NotificationErrorResponse": {
+      "description": "A service error response.",
+      "type": "object",
+      "properties": {
+        "errorCode": {
+          "description": "The error code identifying the failure.",
+          "type": "string"
+        },
+        "message": {
+          "description": "A human-readable error message.",
+          "type": "string"
+        },
+        "details": {
+          "description": "Additional error details.",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "description": "The time the error occurred.",
+          "type": "string"
+        },
+        "correlationId": {
+          "description": "The optional request correlation ID.",
+          "type": "string"
+        },
+        "validationErrors": {
+          "description": "Field-specific validation messages.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "oauth2": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize?resource=https://api.powerplatform.com",
+      "scopes": {
+        ".default": ".default"
+      },
+      "description": "Microsoft Entra ID OAuth2"
+    }
+  },
+  "security": [
+    {
+      "oauth2": [
+        ".default"
+      ]
+    }
+  ]
+}

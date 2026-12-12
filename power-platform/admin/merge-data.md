@@ -2,7 +2,6 @@
 title: "Merge data | MicrosoftDocs"
 description: Merge data
 author: EllenWehrle
-
 ms.component: pa-admin
 ms.topic: how-to
 ms.date: 11/04/2019
@@ -20,13 +19,11 @@ Follow these steps to merge data.
 
 1. Select the records to merge (for example account records), and then select **Merge**.
 
-   > [!div class="mx-imgBorder"] 
-   > ![Select and merge accounts.](media/select-merge-accounts.png "Select and merge accounts")
+   :::image type="content" source="media/select-merge-accounts.png" alt-text="Select and merge accounts.":::
 
 2. Select the master record and the fields to merge into the master record, and then select **OK**.
 
-   > [!div class="mx-imgBorder"] 
-   > ![Select records to merge.](media/select-records-to-merge.png "Select records to merge")
+   :::image type="content" source="media/select-records-to-merge.png" alt-text="Select records to merge.":::
 
    > [!NOTE]
    > The master record will inherit all of the subordinate record's child records. The subordinate record will be deactivated.
@@ -51,8 +48,7 @@ The following example settings are used in the scenarios below:
 - **User Two**: a sample user.
 - **Security role privileges**: Both User One and User Two have Read privilege at the User level for the account table.
   
-  > [!div class="mx-imgBorder"] 
-  > ![Security role account privilege.](media/security-role-account-privileges.png "Security role account privilege")
+  :::image type="content" source="media/security-role-account-privileges.png" alt-text="Security role account privilege.":::
 
 - **Test Account One**: master account to merge. User One is assigned to this account.
 - **Test Account Two**: subordinate account which is merged into. User Two is assigned to this account.
@@ -78,8 +74,8 @@ After merging records:
 - Has access to: 
   - The merged master Account record - Test Account One
   - The inactive account (read-only) - Test Account Two  
-  > [!div class="mx-imgBorder"] 
-  > ![Access to accounts.](media/user-two-account-after-merge.png "Access to accounts")
+
+  :::image type="content" source="media/user-two-account-after-merge.png" alt-text="Access to accounts.":::
 
 ### Scenario #2: Merge records that are shared to users
 
@@ -126,11 +122,12 @@ After merging records:
 - Has access to: 
   - The merged master Account record - Test Account One
   - The inactive account (read-only) - Test Account Two  
-  > [!div class="mx-imgBorder"] 
-  > ![Access to accounts.](media/user-two-account-after-merge.png "Access to accounts")
+
+  :::image type="content" source="media/user-two-account-after-merge.png" alt-text="Access to accounts.":::
+
 - User Two is not added as a member of the Account Access Team (sub-grid) on Test Account One
-  > [!div class="mx-imgBorder"] 
-  > ![Sub-grid in account form.](media/sub-grid-account-form.png "Sub-grid in account form")
+
+  :::image type="content" source="media/sub-grid-account-form.png" alt-text="Sub-grid in account form.":::
 
 ### Scenario #4: Merge records that are owned by teams
 
@@ -154,18 +151,19 @@ After merging records:
 - Has access to: 
   - The merged master Account record - Test Account One
   - The inactive account (read-only) - Test Account Two  
-    > [!div class="mx-imgBorder"] 
-    > ![Access to accounts.](media/user-two-account-after-merge.png "Access to accounts")
+
+    :::image type="content" source="media/user-two-account-after-merge.png" alt-text="Access to accounts.":::
+
 - User Two is not added to Owner Team One
-  > [!div class="mx-imgBorder"] 
-  > ![Owner team members.](media/user-one-owner-team-after-merge.png "Owner team members")
+
+  :::image type="content" source="media/user-one-owner-team-after-merge.png" alt-text="Owner team members.":::
 
 
 ## Change merge behavior
 
 You can use the OrgDBOrgSettings tool to change database settings that govern default option behavior. With the tool you can change the access settings for master or subordinate account records using the following settings:
 
-- GrantFullAccessForMergeToMasterOwner	
+- GrantFullAccessForMergeToMasterOwner    
 - GrantSharedAccessForMergeToSubordinateOwner
 
 For more information, see [Environment database settings](environment-database-settings.md).

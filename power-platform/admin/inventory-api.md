@@ -8,6 +8,7 @@ ms.date: 09/28/2026
 ms.topic: concept-article
 ai-usage: ai-assisted
 
+ms.subservice: admin
 ---
 
 # Power Platform inventory API

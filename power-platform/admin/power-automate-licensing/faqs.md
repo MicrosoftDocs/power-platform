@@ -17,6 +17,7 @@ ms.reviewer: ellenwehrle
 search.audienceType: 
   - admin
 ai-usage: ai-assisted
+ms.subservice: admin
 ---
 
 # Power Automate licensing FAQ

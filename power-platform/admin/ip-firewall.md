@@ -3,14 +3,15 @@ title: IP firewall in Power Platform environments
 description: Learn how to configure the IP firewall in Microsoft Power Platform environments to help keep your organizational data secure.
 ms.date: 05/18/2026
 ms.topic: how-to
-author: ritesp
-ms.author: ritesp
+author: matapg007
+ms.author: matgupta
 ms.reviewer: ellenwehrle
 ms.custom:
   - template-overview
   - bap-template
 contributors:
   - matapg007 
+ms.subservice: admin
 ---
 
 # IP firewall in Power Platform environments
